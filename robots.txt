@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mathsgame-snowy.vercel.app/sitemap.xml
+Sitemap: https://mathsgame-tawny.vercel.app/sitemap.xml
