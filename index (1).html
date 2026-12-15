@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags (Dynamically updated per route for SPA + Prerender compatibility) -->
+  <title>Multiplication Table Chart 1 to 100 – Free Online Times Tables</title>
+<meta
+  name="description"
+  content="Explore multiplication tables from 1 to 100 with our free interactive multiplication table chart. Learn times tables, practice multiplication, and improve your maths skills online."
+/>
+<meta name="google-site-verification" content="M3LAMr25l06iBxEVfmAg2a6nxQYLjFU_BNUUlObH2TY" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<link rel="canonical" href="https://adnaanfaiz93-sys.github.io/multiplication-table-chart/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Multiplication Table Chart" />
+<meta property="og:title" content="Multiplication Table Chart 1 to 100 – Free Online Times Tables" />
+<meta
+  property="og:description"
+  content="Explore multiplication tables from 1 to 100 with our free interactive multiplication table chart. Learn times tables, practice multiplication, and improve your maths skills online."
+/>
+<meta property="og:url" content="https://adnaanfaiz93-sys.github.io/multiplication-table-chart/" />
+<meta property="og:image" content="https://adnaanfaiz93-sys.github.io/multiplication-table-chart/assets/multiplication-table-chart-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Multiplication Table Chart 1 to 100 – Free interactive online times tables visual guide" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Multiplication Table Chart 1 to 100 – Free Online Times Tables" />
+<meta
+  name="twitter:description"
+  content="Explore multiplication tables from 1 to 100 with our free interactive multiplication table chart. Learn times tables, practice multiplication, and improve your maths skills online."
+/>
+<meta name="twitter:image" content="https://adnaanfaiz93-sys.github.io/multiplication-table-chart/assets/multiplication-table-chart-og.png" />
+<meta name="twitter:image:alt" content="Multiplication Table Chart 1 to 100 – Free interactive online times tables visual guide" />
+
+<!-- JSON-LD Structured Data (WebSite + WebPage) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://adnaanfaiz93-sys.github.io/multiplication-table-chart/#website",
+      "url": "https://adnaanfaiz93-sys.github.io/multiplication-table-chart/",
+      "name": "Multiplication Table Chart",
+      "description": "Free interactive multiplication table chart from 1 to 100, times tables practice, and educational guides.",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://adnaanfaiz93-sys.github.io/multiplication-table-chart/#webpage",
+      "url": "https://adnaanfaiz93-sys.github.io/multiplication-table-chart/",
+      "name": "Multiplication Table Chart 1 to 100 – Free Online Times Tables",
+      "description": "Explore multiplication tables from 1 to 100 with our free interactive multiplication table chart. Learn times tables, practice multiplication, and improve your maths skills online.",
+      "isPartOf": {
+        "@id": "https://adnaanfaiz93-sys.github.io/multiplication-table-chart/#website"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+
+  <!-- Dynamic Page-Level Structured Data (WebPage, BreadcrumbList, Article) -->
+  <script type="application/ld+json" id="schema-dynamic"></script>
+
+  <!-- Font Optimization: Preconnect + Display Swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 & OrbitControls (Deferred to protect LCP / INP) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Canvas Confetti (Deferred for non-blocking initial paint) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          boxShadow: {
+            'playful': '0 10px 25px -5px rgba(109, 40, 217, 0.12), 0 8px 10px -6px rgba(109, 40, 217, 0.08)',
+            'btn-3d': '0 6px 0 rgb(180, 83, 9), 0 12px 20px rgba(245, 158, 11, 0.35)',
+            'btn-3d-active': '0 2px 0 rgb(180, 83, 9), 0 4px 10px rgba(245, 158, 11, 0.35)',
+            'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 48%, #e0f2fe 100%);
+      --accent-primary: #ec4899;
+      --accent-secondary: #8b5cf6;
+      --card-bg: rgba(255, 255, 255, 0.78);
+    }
+
+    body.theme-mint {
+      --bg-gradient: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #fef9c3 100%);
+      --accent-primary: #10b981;
+      --accent-secondary: #0ea5e9;
+    }
+
+    body.theme-lavender {
+      --bg-gradient: linear-gradient(135deg, #f5f3ff 0%, #fef3c7 50%, #fce7f3 100%);
+      --accent-primary: #8b5cf6;
+      --accent-secondary: #f59e0b;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #1e1b4b;
+      overflow-x: hidden;
+      transition: background 0.5s ease;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08);
+    }
+
+    .btn-coin {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .btn-coin:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #b45309, 0 16px 28px rgba(245, 158, 11, 0.42);
+    }
+    .btn-coin:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b45309, 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(167, 139, 250, 0.55);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.8);
+    }
+
+    .page-section {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.reduced-motion .page-section {
+      animation: none;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #piggy-canvas-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.92) 0%, rgba(243,232,255,0.55) 60%, rgba(224,242,254,0.65) 100%);
+    }
+    #piggy-canvas-container:active {
+      cursor: grabbing;
+    }
+    @media (min-width: 1024px) {
+      #piggy-canvas-container {
+        height: 410px;
+      }
+    }
+
+    #toast-container {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- ==================== TOP NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/80 rounded-b-3xl mx-auto max-w-7xl px-4 sm:px-6 py-3 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="/" onclick="handleRouteLink(event, '/')" class="flex items-center gap-3 text-left group focus:outline-none" aria-label="PiggyMath 3D Home">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-400 via-pink-500 to-purple-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+            <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+            <path d="M16 11h.01"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl sm:text-2xl bg-gradient-to-r from-pink-600 via-purple-600 to-sky-600 bg-clip-text text-transparent block leading-none">
+            PiggyMath 3D
+          </span>
+          <span class="text-xs font-bold text-purple-600/80 tracking-wide">Learn Multiplication Through Saving</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (Crawlable <a> tags + SPA routing) -->
+      <nav aria-label="Main Navigation" class="hidden md:flex items-center gap-1 bg-white/60 p-1.5 rounded-2xl border border-white">
+        <a href="/" data-nav="home" onclick="handleRouteLink(event, '/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">🐷</span> Home
+        </a>
+        <a href="/multiplication-table-chart/" data-nav="tables" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">📚</span> Tables 1–100
+        </a>
+        <a href="/learn-multiplication/" data-nav="learn" onclick="handleRouteLink(event, '/learn-multiplication/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">📖</span> Learn Hub
+        </a>
+        <a href="/multiplication-quiz/" data-nav="quiz" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">🎯</span> Quiz Zone
+        </a>
+        <a href="/progress/" data-nav="progress" onclick="handleRouteLink(event, '/progress/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">🏆</span> Progress
+        </a>
+        <a href="/settings/" data-nav="settings" onclick="handleRouteLink(event, '/settings/')" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-sm transition-all flex items-center gap-1.5">
+          <span aria-hidden="true">⚙️</span> Settings
+        </a>
+      </nav>
+
+      <!-- Top Right Quick Stats & Sound Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-100/90 border border-amber-300 px-3 py-1.5 rounded-full shadow-sm" title="Total Stars Earned">
+          <span class="text-base" aria-hidden="true">⭐</span>
+          <span id="header-stars" class="font-display font-bold text-amber-800 text-sm sm:text-base">0</span>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1.5 bg-purple-100/90 border border-purple-300 px-3 py-1.5 rounded-full shadow-sm" title="Total Learning Points">
+          <span class="text-base" aria-hidden="true">💎</span>
+          <span id="header-points" class="font-display font-bold text-purple-800 text-sm sm:text-base">0</span>
+        </div>
+
+        <button id="quick-sound-btn" onclick="toggleSound()" aria-label="Toggle Sound Effects" class="w-10 h-10 rounded-full bg-white/90 hover:bg-white border border-purple-200 flex items-center justify-center text-lg shadow-sm transition-transform active:scale-95" title="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <nav aria-label="Mobile Navigation" class="flex md:hidden items-center justify-between gap-1 mt-3 pt-2 border-t border-purple-100 overflow-x-auto">
+      <a href="/" data-nav="home" onclick="handleRouteLink(event, '/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">🐷</span> Home
+      </a>
+      <a href="/multiplication-table-chart/" data-nav="tables" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">📚</span> Tables
+      </a>
+      <a href="/learn-multiplication/" data-nav="learn" onclick="handleRouteLink(event, '/learn-multiplication/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">📖</span> Learn
+      </a>
+      <a href="/multiplication-quiz/" data-nav="quiz" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">🎯</span> Quiz
+      </a>
+      <a href="/progress/" data-nav="progress" onclick="handleRouteLink(event, '/progress/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">🏆</span> Progress
+      </a>
+      <a href="/settings/" data-nav="settings" onclick="handleRouteLink(event, '/settings/')" class="nav-btn flex-1 py-1.5 px-2 rounded-xl font-bold text-xs whitespace-nowrap flex flex-col items-center gap-0.5">
+        <span class="text-base" aria-hidden="true">⚙️</span> Settings
+      </a>
+    </nav>
+  </header>
+
+  <!-- ==================== BREADCRUMB NAVIGATION ==================== -->
+  <nav id="breadcrumb-nav" aria-label="Breadcrumb" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-4">
+    <ol id="breadcrumb-list" class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-bold text-indigo-900/75 bg-white/65 px-4 py-2 rounded-2xl border border-white/80 inline-flex"></ol>
+  </nav>
+
+  <!-- ==================== TOAST NOTIFICATION AREA ==================== -->
+  <div id="toast-container" aria-live="polite" class="fixed top-24 right-4 z-50 flex flex-col gap-2 max-w-xs w-full"></div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 py-6 pb-16">
+
+    <!-- ============================================================
+         PAGE 1: HOME (MAIN 3D PIGGY BANK + SEO EDUCATIONAL CONTENT)
+         ============================================================ -->
+    <section id="page-home" class="page-section space-y-6">
+      <!-- Welcome Banner & Mode Switcher -->
+      <div class="glass-card rounded-3xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs mb-2">
+            <span>✨ Interactive 3D Math Piggy Bank</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-indigo-950">
+            Learn Multiplication Tables Through Fun Interactive Games
+          </h1>
+          <p class="text-indigo-900/75 text-sm sm:text-base mt-1 font-medium">
+            Each gold coin equals <strong id="banner-coin-val" class="text-pink-600 font-extrabold">2</strong>. Drop coins into your virtual piggy bank to see repeated addition turn into multiplication!
+          </p>
+        </div>
+
+        <!-- Mode Selector Pills -->
+        <div class="flex flex-wrap items-center gap-2 bg-purple-100/70 p-1.5 rounded-2xl border border-purple-200/80 self-start lg:self-center">
+          <button id="mode-free-btn" onclick="setLearningMode('free')" class="px-4 py-2 rounded-xl font-bold text-sm transition-all">
+            🪙 Free Saving Mode
+          </button>
+          <button id="mode-challenge-btn" onclick="setLearningMode('challenge')" class="px-4 py-2 rounded-xl font-bold text-sm transition-all">
+            🎯 Table Challenge (1–10)
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Stats Ribbon -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🔢</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-900/60">Coin Value</p>
+            <p id="stat-selected-num" class="font-display text-2xl sm:text-3xl font-bold text-pink-600">2</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🪙</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-900/60">Coins Deposited</p>
+            <p id="stat-deposit-count" class="font-display text-2xl sm:text-3xl font-bold text-amber-600">0</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">💰</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-900/60">Total Saved</p>
+            <p id="stat-total-saved" class="font-display text-2xl sm:text-3xl font-bold text-emerald-600">0</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">🚀</div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-900/60">Level &amp; Streak</p>
+            <p class="font-display text-xl sm:text-2xl font-bold text-sky-600">
+              Lvl <span id="stat-level">1</span> • <span id="stat-streak">1</span>🔥
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main 12-Column Interactive Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- LEFT / CENTER COLUMN (7 cols): 3D Piggy Bank, Equation Display & Coin Controls -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="glass-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+            <!-- Number Input & Quick Selector Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <label for="number-input" class="font-display font-bold text-base sm:text-lg text-indigo-950 whitespace-nowrap">
+                  Table Number:
+                </label>
+                <div class="flex items-center bg-white rounded-2xl border-2 border-purple-200 focus-within:border-pink-400 px-3 py-1 shadow-inner">
+                  <input
+                    id="number-input"
+                    type="number"
+                    min="1"
+                    max="999"
+                    value="2"
+                    aria-label="Enter multiplication number"
+                    class="w-20 font-display font-bold text-xl text-center text-indigo-950 focus:outline-none bg-transparent"
+                  />
+                </div>
+              </div>
+
+              <!-- Quick 1-12 Number Pills -->
+              <div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0" aria-label="Quick Table Selector">
+                <span class="text-xs font-bold text-indigo-900/50 mr-1">Quick:</span>
+                <div id="quick-num-buttons" class="flex items-center gap-1"></div>
+              </div>
+            </div>
+
+            <!-- Live Multiplication Equation Hero Box -->
+            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 rounded-2xl p-4 sm:p-5 text-white shadow-lg mb-4 text-center relative overflow-hidden">
+              <div class="text-xs uppercase tracking-widest font-bold text-white/80 mb-1">
+                Current Multiplication Equation
+              </div>
+              <div id="equation-display" class="font-display text-3xl sm:text-5xl font-bold tracking-tight drop-shadow">
+                2 × 0 = 0
+              </div>
+              <div id="repeated-addition-display" class="mt-2 text-xs sm:text-sm font-bold bg-white/15 inline-block px-3.5 py-1 rounded-full text-amber-200">
+                Click "Add Coin" to deposit your first 2!
+              </div>
+            </div>
+
+            <!-- Interactive 3D Piggy Bank Viewport + Accessible Fallback -->
+            <div class="relative">
+              <div id="piggy-canvas-container" role="img" aria-label="Interactive 3D Piggy Bank demonstrating multiplication as repeated addition of gold coins. Drag to rotate 360 degrees.">
+                <div id="webgl-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                  <div class="text-6xl mb-3" aria-hidden="true">🐷🪙</div>
+                  <p class="font-display text-xl font-bold text-indigo-950">2D Saving Mode Active</p>
+                  <p class="text-sm text-indigo-900/75 max-w-sm mt-1">
+                    Your device does not support 3D WebGL graphics, so PiggyMath is running in fast 2D mode. Click <strong>Add Coin</strong> below to practice!
+                  </p>
+                </div>
+              </div>
+
+              <div class="absolute top-3 left-3 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-indigo-900/80 border border-white shadow-sm pointer-events-none flex items-center gap-1.5">
+                <span aria-hidden="true">🔄</span> Drag to rotate 360°
+              </div>
+
+              <button onclick="resetCameraView()" class="absolute top-3 right-3 bg-white/85 hover:bg-white backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-purple-700 border border-purple-200 shadow-sm transition active:scale-95" title="Reset 3D Camera Angle">
+                🎯 Center View
+              </button>
+
+              <div class="absolute bottom-3 left-3 bg-amber-400/95 text-amber-950 font-display font-bold px-3.5 py-1 rounded-full text-sm shadow-md border-2 border-white pointer-events-none">
+                1 Coin = <span id="piggy-badge-val">2</span>
+              </div>
+            </div>
+
+            <!-- Table Progress Bar -->
+            <div class="mt-4">
+              <div class="flex justify-between items-center text-xs font-bold text-indigo-900/75 mb-1.5">
+                <span id="progress-label">Table Progress (0 / 10 steps)</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="w-full h-3.5 bg-purple-100 rounded-full overflow-hidden p-0.5 border border-purple-200">
+                <div id="table-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="mt-5 flex flex-col sm:flex-row items-center gap-3">
+              <button
+                id="add-coin-btn"
+                onclick="handleAddCoin()"
+                class="btn-coin w-full sm:flex-1 py-4 px-6 rounded-2xl font-display font-bold text-xl sm:text-2xl text-amber-950 flex items-center justify-center gap-3 cursor-pointer select-none"
+              >
+                <span class="text-2xl sm:text-3xl" aria-hidden="true">🪙</span>
+                <span>Add Coin (+<span id="btn-coin-val">2</span>)</span>
+              </button>
+
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button
+                  onclick="handleUndoCoin()"
+                  id="undo-coin-btn"
+                  class="flex-1 sm:flex-initial py-3.5 px-4 rounded-2xl bg-white hover:bg-purple-50 text-indigo-900 font-bold text-sm border-2 border-purple-200 shadow-sm transition active:scale-95 disabled:opacity-40"
+                  title="Remove last deposited coin"
+                >
+                  ↩️ Undo
+                </button>
+                <button
+                  onclick="handleResetCurrentTable()"
+                  class="flex-1 sm:flex-initial py-3.5 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border-2 border-rose-200 shadow-sm transition active:scale-95"
+                  title="Reset coins for this number"
+                >
+                  🔄 Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (5 cols): Live Multiplication Table Panel -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-indigo-950">
+                Practice Multiplication Tables Online: <span id="panel-table-title">2</span> Times Table
+              </h2>
+              <p class="text-xs font-bold text-indigo-900/65">
+                Steps light up as you deposit coins!
+              </p>
+            </div>
+            <span id="table-mastery-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-700 border border-purple-200">
+              In Progress
+            </span>
+          </div>
+
+          <div id="live-table-list" class="space-y-2 max-h-[540px] overflow-y-auto pr-1"></div>
+
+          <div class="mt-4 pt-3 border-t border-purple-100 flex items-center justify-between text-xs font-bold">
+            <a id="open-dedicated-table-link" href="/multiplication-table/2/" onclick="handleRouteLink(event, '/multiplication-table/' + appState.selectedNumber + '/')" class="text-pink-600 hover:text-pink-700 underline">
+              Open full study guide &amp; word problems for this table →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== CRAWLABLE HOMEPAGE SEO EDUCATIONAL GUIDE (650+ WORDS) ==================== -->
+      <article class="glass-card rounded-3xl p-6 sm:p-8 space-y-8 text-indigo-950/90 leading-relaxed">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-bold text-indigo-950">
+              Learn Times Tables from 1 to 100
+            </h2>
+            <p>
+              Building strong fluency with every <strong>multiplication table</strong> is one of the most important milestones in primary school mathematics. Whether your child is just beginning with the <a href="/multiplication-table/2/" onclick="handleRouteLink(event, '/multiplication-table/2/')" class="text-pink-600 font-bold underline">multiplication table of 2</a>, <a href="/multiplication-table/3/" onclick="handleRouteLink(event, '/multiplication-table/3/')" class="text-pink-600 font-bold underline">multiplication table of 3</a>, <a href="/multiplication-table/4/" onclick="handleRouteLink(event, '/multiplication-table/4/')" class="text-pink-600 font-bold underline">multiplication table of 4</a>, and <a href="/multiplication-table/5/" onclick="handleRouteLink(event, '/multiplication-table/5/')" class="text-pink-600 font-bold underline">multiplication table of 5</a>, or stretching their mental arithmetic skills up to <a href="/multiplication-table-chart/" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="text-pink-600 font-bold underline">multiplication tables 1 to 100</a>, PiggyMath 3D provides an intuitive, self-paced environment.
+            </p>
+            <p>
+              Instead of staring at static black-and-white worksheets, students can select any number from 1 to 100 and watch each multiple come alive. Our complete <a href="/times-tables-practice/" onclick="handleRouteLink(event, '/times-tables-practice/')" class="text-purple-700 font-bold underline">interactive multiplication practice</a> library gives parents, teachers, and students instant access to structured drills, visual breakdowns, and printable-friendly reference charts.
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="font-display text-2xl font-bold text-indigo-950">
+              Learn Multiplication with the Piggy Bank Method
+            </h2>
+            <p>
+              Young learners often struggle when they are asked to memorize abstract facts without understanding what the numbers represent. PiggyMath 3D solves this challenge by teaching <a href="/multiplication-using-repeated-addition/" onclick="handleRouteLink(event, '/multiplication-using-repeated-addition/')" class="text-pink-600 font-bold underline">multiplication using repeated addition</a> through a familiar real-world metaphor: saving coins in a piggy bank.
+            </p>
+            <p>
+              When you choose the number 4, every embossed gold coin represents a value of 4. Dropping one coin shows <strong>4 × 1 = 4</strong>. Dropping a second coin visually demonstrates <strong>4 + 4 = 8</strong>, which equals <strong>4 × 2 = 8</strong>. By hearing the cheerful coin chime, watching the 3D piggy bank bounce, and seeing the equation update in real time, children connect concrete counting with fast multiplicative reasoning.
+            </p>
+          </section>
+        </div>
+
+        <!-- Popular Quick Links Grid for Crawlers & Students -->
+        <div class="bg-white/70 rounded-2xl p-5 border border-purple-100">
+          <h3 class="font-display text-lg font-bold text-indigo-950 mb-3">
+            Popular Starter Multiplication Tables
+          </h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-sm font-bold">
+            <a href="/multiplication-table/1/" onclick="handleRouteLink(event, '/multiplication-table/1/')" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-center">Table of 1</a>
+            <a href="/multiplication-table/2/" onclick="handleRouteLink(event, '/multiplication-table/2/')" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-center">Table of 2</a>
+            <a href="/multiplication-table/3/" onclick="handleRouteLink(event, '/multiplication-table/3/')" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-center">Table of 3</a>
+            <a href="/multiplication-table/4/" onclick="handleRouteLink(event, '/multiplication-table/4/')" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-center">Table of 4</a>
+            <a href="/multiplication-table/5/" onclick="handleRouteLink(event, '/multiplication-table/5/')" class="px-3 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 text-center">Table of 5</a>
+            <a href="/multiplication-table/6/" onclick="handleRouteLink(event, '/multiplication-table/6/')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-center">Table of 6</a>
+            <a href="/multiplication-table/7/" onclick="handleRouteLink(event, '/multiplication-table/7/')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-center">Table of 7</a>
+            <a href="/multiplication-table/8/" onclick="handleRouteLink(event, '/multiplication-table/8/')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-center">Table of 8</a>
+            <a href="/multiplication-table/9/" onclick="handleRouteLink(event, '/multiplication-table/9/')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-center">Table of 9</a>
+            <a href="/multiplication-table/10/" onclick="handleRouteLink(event, '/multiplication-table/10/')" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-center">Table of 10</a>
+            <a href="/multiplication-table/11/" onclick="handleRouteLink(event, '/multiplication-table/11/')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-center">Table of 11</a>
+            <a href="/multiplication-table/12/" onclick="handleRouteLink(event, '/multiplication-table/12/')" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-center">Table of 12</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <section class="space-y-2.5 bg-white/60 p-5 rounded-2xl border border-white">
+            <h2 class="font-display text-xl font-bold text-indigo-950">
+              Play Free Multiplication Games
+            </h2>
+            <p class="text-sm">
+              Children retain math concepts far longer when practice feels like play. Explore our <a href="/multiplication-games/" onclick="handleRouteLink(event, '/multiplication-games/')" class="text-pink-600 font-bold underline">free multiplication games for kids</a>, earn achievement badges, build daily streaks, and unlock stars as you complete each table challenge from 1 to 10.
+            </p>
+          </section>
+
+          <section class="space-y-2.5 bg-white/60 p-5 rounded-2xl border border-white">
+            <h2 class="font-display text-xl font-bold text-indigo-950">
+              Test Your Multiplication Skills
+            </h2>
+            <p class="text-sm">
+              Ready to check recall speed and accuracy? Visit our interactive <a href="/multiplication-quiz/" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="text-pink-600 font-bold underline">multiplication quiz for kids</a>. Choose beginner (1–5), standard (1–10), or classic (1–12) sets, build combo streaks, and use built-in repeated-addition hints whenever you need a helping hand.
+            </p>
+          </section>
+
+          <section class="space-y-2.5 bg-white/60 p-5 rounded-2xl border border-white">
+            <h2 class="font-display text-xl font-bold text-indigo-950">
+              Why Choose PiggyMath 3D?
+            </h2>
+            <p class="text-sm">
+              Designed for classrooms and home study across India, the US, UK, Canada, and Australia, PiggyMath 3D is 100% free, requires zero sign-ups or personal data from children, works smoothly on mobile and desktop browsers, and stores progress locally on your device.
+            </p>
+          </section>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2: MULTIPLICATION TABLES EXPLORER / CHART (1 TO 100)
+         ============================================================ -->
+    <section id="page-tables" class="page-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">
+            📚 Multiplication Tables Chart (1 to 100)
+          </h1>
+          <p class="text-indigo-900/75 text-sm sm:text-base mt-1">
+            Browse any times table from 1 to 100, open its dedicated study guide with word problems, or drop coins in the 3D Piggy Bank!
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="table-search-input"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Jump to # (1-100)"
+            oninput="renderTablesExplorer()"
+            aria-label="Filter multiplication table number 1 to 100"
+            class="px-4 py-2.5 rounded-2xl bg-white border-2 border-purple-200 focus:border-pink-400 focus:outline-none font-bold text-sm w-44"
+          />
+          <select id="table-filter-select" onchange="renderTablesExplorer()" aria-label="Filter tables by completion status" class="px-4 py-2.5 rounded-2xl bg-white border-2 border-purple-200 focus:border-pink-400 focus:outline-none font-bold text-sm text-indigo-950">
+            <option value="all">All Tables (1–100)</option>
+            <option value="1-12">Starter Tables (1–12)</option>
+            <option value="completed">Mastered Tables ⭐</option>
+            <option value="started">In Progress 🪙</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tables-explorer-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2B: DEDICATED INDIVIDUAL MULTIPLICATION TABLE PAGE (/multiplication-table/N/)
+         ============================================================ -->
+    <section id="page-single-table" class="page-section hidden space-y-6">
+      <div id="single-table-content"></div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 2C: EDUCATIONAL CONTENT HUB & BLOG ARTICLES
+         ============================================================ -->
+    <section id="page-learn" class="page-section hidden space-y-6">
+      <div id="learn-hub-content"></div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 3: MY PROGRESS, ACHIEVEMENTS & HISTORY
+         ============================================================ -->
+    <section id="page-progress" class="page-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">
+          🏆 My Saving &amp; Learning Progress
+        </h1>
+        <p class="text-indigo-900/75 text-sm sm:text-base mt-1">
+          Track every coin deposited, tables mastered, and special badges earned along your math journey!
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5">
+          <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">🪙</div>
+            <div id="prog-total-coins" class="font-display text-2xl font-bold text-amber-700">0</div>
+            <div class="text-xs font-bold text-amber-900/70">Total Coins</div>
+          </div>
+          <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">💵</div>
+            <div id="prog-total-value" class="font-display text-2xl font-bold text-emerald-700">0</div>
+            <div class="text-xs font-bold text-emerald-900/70">Total Value</div>
+          </div>
+          <div class="bg-yellow-50/90 border border-yellow-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">⭐</div>
+            <div id="prog-stars" class="font-display text-2xl font-bold text-yellow-700">0</div>
+            <div class="text-xs font-bold text-yellow-900/70">Stars Earned</div>
+          </div>
+          <div class="bg-purple-50/90 border border-purple-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">🎓</div>
+            <div id="prog-completed-tables" class="font-display text-2xl font-bold text-purple-700">0</div>
+            <div class="text-xs font-bold text-purple-900/70">Tables Mastered</div>
+          </div>
+          <div class="bg-pink-50/90 border border-pink-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">🔥</div>
+            <div id="prog-streak" class="font-display text-2xl font-bold text-pink-700">1 Day</div>
+            <div class="text-xs font-bold text-pink-900/70">Learning Streak</div>
+          </div>
+          <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-3.5 text-center">
+            <div class="text-2xl mb-1" aria-hidden="true">💎</div>
+            <div id="prog-points" class="font-display text-2xl font-bold text-sky-700">0</div>
+            <div class="text-xs font-bold text-sky-900/70">Total Points</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-indigo-950 mb-4">
+          🎖️ Achievement Badges
+        </h2>
+        <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-indigo-950 mb-3">
+            ✅ Mastered Multiplication Tables
+          </h2>
+          <div id="completed-tables-list" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold text-indigo-950 mb-3">
+            📜 Recent Learning Activity
+          </h2>
+          <div id="history-log-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 4: QUIZ ZONE (INTERACTIVE MULTIPLICATION CHALLENGES)
+         ============================================================ -->
+    <section id="page-quiz" class="page-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-purple-100">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs">🎯 Interactive Challenge</span>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950 mt-1">
+              Multiplication Quiz for Kids
+            </h1>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="bg-amber-100 border border-amber-300 px-3.5 py-1.5 rounded-2xl text-center">
+              <div class="text-[10px] font-extrabold uppercase text-amber-800">Quiz Score</div>
+              <div id="quiz-score-display" class="font-display font-bold text-lg text-amber-900">0</div>
+            </div>
+            <div class="bg-pink-100 border border-pink-300 px-3.5 py-1.5 rounded-2xl text-center">
+              <div class="text-[10px] font-extrabold uppercase text-pink-800">Combo Streak</div>
+              <div id="quiz-streak-display" class="font-display font-bold text-lg text-pink-900">0 🔥</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 my-4 bg-white/60 p-3 rounded-2xl border border-white">
+          <label for="quiz-table-select" class="font-bold text-sm text-indigo-950">
+            Practice Focus:
+          </label>
+          <select id="quiz-table-select" onchange="generateNewQuizQuestion()" class="px-3.5 py-2 rounded-xl bg-white border-2 border-purple-200 font-bold text-sm text-indigo-950 focus:outline-none focus:border-pink-400">
+            <option value="current">My Current Piggy Table</option>
+            <option value="1-5">Beginner Tables (1 to 5)</option>
+            <option value="1-10" selected>Standard Tables (1 to 10)</option>
+            <option value="1-12">All Classic Tables (1 to 12)</option>
+          </select>
+        </div>
+
+        <div class="bg-gradient-to-br from-purple-600 via-indigo-600 to-sky-600 rounded-3xl p-6 sm:p-8 text-white text-center shadow-lg my-5">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-sky-200 mb-2">
+            If you drop <span id="quiz-q-count" class="underline decoration-amber-300">3</span> coins worth <span id="quiz-q-val" class="underline decoration-amber-300">4</span> each...
+          </p>
+          <div id="quiz-question-text" class="font-display text-4xl sm:text-6xl font-bold my-3 tracking-tight">
+            4 × 3 = ?
+          </div>
+
+          <div class="mt-3">
+            <button onclick="toggleQuizHint()" class="px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-xs font-bold transition">
+              💡 Show / Hide Coin Hint
+            </button>
+            <div id="quiz-hint-box" class="hidden mt-3 bg-white/15 rounded-2xl p-3 text-sm font-bold text-amber-200">
+              4 + 4 + 4
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-options-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-center font-bold text-base"></div>
+
+        <div class="mt-6 pt-4 border-t border-purple-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-indigo-900/75">
+          <span>Need to review before your next quiz?</span>
+          <div class="flex flex-wrap gap-3">
+            <a href="/multiplication-table-chart/" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="text-pink-600 underline">View Tables 1–100</a>
+            <a href="/times-tables-practice/" onclick="handleRouteLink(event, '/times-tables-practice/')" class="text-purple-700 underline">Times Tables Practice Guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 5: SETTINGS & PREFERENCES
+         ============================================================ -->
+    <section id="page-settings" class="page-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-8 max-w-2xl mx-auto space-y-6">
+        <div>
+          <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">
+            ⚙️ Settings &amp; Preferences
+          </h1>
+          <p class="text-indigo-900/75 text-sm mt-1">
+            Customize sounds, animations, pastel colors, or manage your saved progress.
+          </p>
+        </div>
+
+        <div class="bg-white/75 rounded-2xl p-4 border border-purple-100 flex items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-bold text-lg text-indigo-950">🔊 Sound Effects</h2>
+            <p class="text-xs text-indigo-900/70">Play cheerful coin clinks, chimes, and celebration melodies.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="playCoinSound(1); showToast('🔔 Coin chime tested!')" class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 font-bold text-xs">
+              Test Sound
+            </button>
+            <button id="settings-sound-toggle" onclick="toggleSound()" class="px-4 py-2 rounded-xl font-bold text-sm transition">
+              Enabled
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white/75 rounded-2xl p-4 border border-purple-100 flex items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-bold text-lg text-indigo-950">🌿 Reduced Motion</h2>
+            <p class="text-xs text-indigo-900/70">Minimize extra bouncy animations and confetti bursts.</p>
+          </div>
+          <button id="settings-motion-toggle" onclick="toggleReducedMotion()" class="px-4 py-2 rounded-xl font-bold text-sm transition">
+            Off
+          </button>
+        </div>
+
+        <div class="bg-white/75 rounded-2xl p-4 border border-purple-100 space-y-3">
+          <div>
+            <h2 class="font-display font-bold text-lg text-indigo-950">🎨 Pastel Theme</h2>
+            <p class="text-xs text-indigo-900/70">Choose your favorite background color palette.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="setTheme('pink')" data-theme-btn="pink" class="theme-choice-btn p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center gap-2.5 bg-gradient-to-r from-pink-100 to-purple-100">
+              <span class="w-5 h-5 rounded-full bg-pink-400 border border-white shadow"></span>
+              Cotton Candy
+            </button>
+            <button onclick="setTheme('mint')" data-theme-btn="mint" class="theme-choice-btn p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center gap-2.5 bg-gradient-to-r from-emerald-100 to-sky-100">
+              <span class="w-5 h-5 rounded-full bg-emerald-400 border border-white shadow"></span>
+              Mint Sky
+            </button>
+            <button onclick="setTheme('lavender')" data-theme-btn="lavender" class="theme-choice-btn p-3 rounded-2xl border-2 text-left font-bold text-sm flex items-center gap-2.5 bg-gradient-to-r from-purple-100 to-amber-100">
+              <span class="w-5 h-5 rounded-full bg-purple-400 border border-white shadow"></span>
+              Sunny Lavender
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-rose-50/90 rounded-2xl p-4 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display font-bold text-lg text-rose-800">🗑️ Reset All Progress</h2>
+            <p class="text-xs text-rose-700/80">Clear all saved coins, completed tables, badges, and quiz scores.</p>
+          </div>
+          <button onclick="openResetModal()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition active:scale-95 shrink-0">
+            Reset Everything
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PAGE 6: CHILD-FRIENDLY PRIVACY POLICY (/privacy-policy/)
+         ============================================================ -->
+    <section id="page-privacy" class="page-section hidden space-y-6">
+      <article class="glass-card rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto space-y-4 text-indigo-950/90 leading-relaxed">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">
+          Child-Friendly Privacy Policy &amp; Data Safety
+        </h1>
+        <p class="text-xs font-bold text-purple-700">Last Updated: November 2026</p>
+        <p>
+          PiggyMath 3D is built specifically for primary school children, parents, and teachers. We believe kids deserve a safe, distraction-free, and ad-free space to learn mathematics online without having their personal information collected.
+        </p>
+        <h2 class="font-display text-xl font-bold text-indigo-950 pt-2">1. Zero Personal Information Collected from Children</h2>
+        <p>
+          PiggyMath 3D does <strong>not</strong> require account registration, names, email addresses, home addresses, phone numbers, photos, or precise geolocation data. Children can use every multiplication table, 3D piggy bank activity, and quiz immediately with zero login barriers.
+        </p>
+        <h2 class="font-display text-xl font-bold text-indigo-950 pt-2">2. How Progress Is Stored (Browser LocalStorage)</h2>
+        <p>
+          Your child's earned stars, badges, completed multiplication tables, sound preferences, and pastel theme choices are stored exclusively inside your own web browser's local storage (<code>localStorage</code>). This progress data never leaves your device and is never sold or shared with third parties. You can erase it anytime under <a href="/settings/" onclick="handleRouteLink(event, '/settings/')" class="text-pink-600 font-bold underline">Settings → Reset Everything</a>.
+        </p>
+        <h2 class="font-display text-xl font-bold text-indigo-950 pt-2">3. No Behavioral Advertising or Misleading Downloads</h2>
+        <p>
+          PiggyMath 3D contains zero behavioral advertising, zero pop-up ads, and zero external software downloads. If optional privacy-first aggregate analytics are enabled by the site administrator, IP anonymization is enforced and advertising signals are disabled in compliance with COPPA and GDPR-K best practices.
+        </p>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         PAGE 7: FRIENDLY 404 NOT FOUND PAGE
+         ============================================================ -->
+    <section id="page-404" class="page-section hidden space-y-6">
+      <div class="glass-card rounded-3xl p-8 max-w-2xl mx-auto text-center space-y-4">
+        <div class="text-6xl" aria-hidden="true">🐷❓</div>
+        <h1 class="font-display text-3xl font-bold text-indigo-950">
+          Oops! That Piggy Path Could Not Be Found (404)
+        </h1>
+        <p class="text-indigo-900/75 text-base">
+          The page you looked for may have moved, or the multiplication table number was outside 1 to 100. Let's jump back to practicing!
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="/" onclick="handleRouteLink(event, '/')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-sm shadow-md">
+            🐷 Back to 3D Piggy Bank
+          </a>
+          <a href="/multiplication-table-chart/" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="px-5 py-3 rounded-2xl bg-white border-2 border-purple-200 text-indigo-950 font-bold text-sm">
+            📚 Browse Tables 1–100
+          </a>
+          <a href="/learn-multiplication/" onclick="handleRouteLink(event, '/learn-multiplication/')" class="px-5 py-3 rounded-2xl bg-white border-2 border-purple-200 text-indigo-950 font-bold text-sm">
+            📖 Explore Learning Guides
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SEO INTERNAL LINKING FOOTER ==================== -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 text-sm text-indigo-900/80">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-6 border-b border-purple-100">
+        <div>
+          <span class="font-display font-bold text-lg text-indigo-950 block mb-2">🐷 PiggyMath 3D</span>
+          <p class="text-xs leading-relaxed">
+            Interactive 3D multiplication learning platform helping primary school students, parents, and teachers master times tables 1 to 100 through visual saving and repeated addition.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-base text-indigo-950 mb-2">Popular Times Tables</h3>
+          <ul class="space-y-1.5 text-xs font-bold">
+            <li><a href="/multiplication-table/2/" onclick="handleRouteLink(event, '/multiplication-table/2/')" class="hover:text-pink-600">Multiplication Table of 2</a></li>
+            <li><a href="/multiplication-table/3/" onclick="handleRouteLink(event, '/multiplication-table/3/')" class="hover:text-pink-600">Multiplication Table of 3</a></li>
+            <li><a href="/multiplication-table/4/" onclick="handleRouteLink(event, '/multiplication-table/4/')" class="hover:text-pink-600">Multiplication Table of 4</a></li>
+            <li><a href="/multiplication-table/5/" onclick="handleRouteLink(event, '/multiplication-table/5/')" class="hover:text-pink-600">Multiplication Table of 5</a></li>
+            <li><a href="/multiplication-table/12/" onclick="handleRouteLink(event, '/multiplication-table/12/')" class="hover:text-pink-600">Multiplication Table of 12</a></li>
+            <li><a href="/multiplication-table-chart/" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="hover:text-pink-600">All Multiplication Tables 1 to 100</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-base text-indigo-950 mb-2">Learning Resources</h3>
+          <ul class="space-y-1.5 text-xs font-bold">
+            <li><a href="/learn-multiplication/" onclick="handleRouteLink(event, '/learn-multiplication/')" class="hover:text-pink-600">Learn Multiplication Hub</a></li>
+            <li><a href="/multiplication-games/" onclick="handleRouteLink(event, '/multiplication-games/')" class="hover:text-pink-600">Free Multiplication Games</a></li>
+            <li><a href="/multiplication-quiz/" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="hover:text-pink-600">Multiplication Quiz for Kids</a></li>
+            <li><a href="/times-tables-practice/" onclick="handleRouteLink(event, '/times-tables-practice/')" class="hover:text-pink-600">Times Tables Practice Guide</a></li>
+            <li><a href="/multiplication-using-repeated-addition/" onclick="handleRouteLink(event, '/multiplication-using-repeated-addition/')" class="hover:text-pink-600">Multiplication as Repeated Addition</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-display font-bold text-base text-indigo-950 mb-2">Parent &amp; Teacher Guides</h3>
+          <ul class="space-y-1.5 text-xs font-bold">
+            <li><a href="/learn-multiplication/how-to-learn-multiplication-tables-easily/" onclick="handleRouteLink(event, '/learn-multiplication/how-to-learn-multiplication-tables-easily/')" class="hover:text-pink-600">How to Learn Multiplication Tables Easily</a></li>
+            <li><a href="/learn-multiplication/10-fun-ways-to-practice-times-tables/" onclick="handleRouteLink(event, '/learn-multiplication/10-fun-ways-to-practice-times-tables/')" class="hover:text-pink-600">10 Fun Ways to Practice Times Tables</a></li>
+            <li><a href="/learn-multiplication/easy-tricks-to-remember-multiplication-tables/" onclick="handleRouteLink(event, '/learn-multiplication/easy-tricks-to-remember-multiplication-tables/')" class="hover:text-pink-600">Easy Tricks to Remember Times Tables</a></li>
+            <li><a href="/learn-multiplication/multiplication-activities-for-primary-school-students/" onclick="handleRouteLink(event, '/learn-multiplication/multiplication-activities-for-primary-school-students/')" class="hover:text-pink-600">Primary School Multiplication Activities</a></li>
+            <li><a href="/privacy-policy/" onclick="handleRouteLink(event, '/privacy-policy/')" class="hover:text-pink-600">Child-Friendly Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-indigo-900/65">
+        <p>© 2026 PiggyMath 3D. Free Educational Mathematics Resource for Kids, Parents &amp; Teachers.</p>
+        <p>Safe Learning • Zero Ads • Local Device Storage Only</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL (RESET) ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-100 pop-in text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto" aria-hidden="true">
+        ⚠️
+      </div>
+      <h2 class="font-display text-2xl font-bold text-indigo-950">Reset All Progress?</h2>
+      <p class="text-sm text-indigo-900/75">
+        Are you sure you want to empty your piggy bank and reset all earned stars, badges, and completed tables? This cannot be undone!
+      </p>
+      <div class="flex items-center gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 font-bold text-gray-700 transition">
+          Cancel
+        </button>
+        <button onclick="confirmResetAllProgress()" class="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 font-bold text-white shadow-md transition">
+          Yes, Reset All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TABLE COMPLETION CELEBRATION MODAL ==================== -->
+  <div id="celebration-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-indigo-950/50 backdrop-blur-sm p-4">
+    <div class="bg-gradient-to-b from-amber-50 to-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-amber-300 pop-in text-center space-y-4">
+      <div class="text-6xl animate-bounce" aria-hidden="true">🎉🐷🏆</div>
+      <h2 class="font-display text-3xl font-bold text-indigo-950">
+        Table Mastered!
+      </h2>
+      <p id="celebration-text" class="text-base font-bold text-purple-700">
+        Awesome job! You completed the 2 times table up to 2 × 10 = 20!
+      </p>
+      <div class="bg-amber-100/80 border border-amber-300 rounded-2xl p-3 flex items-center justify-center gap-4">
+        <span class="font-display font-bold text-amber-800 text-lg">+3 ⭐ Stars</span>
+        <span class="font-display font-bold text-purple-800 text-lg">+100 💎 Points</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="closeCelebrationModal()" class="flex-1 py-3 rounded-2xl bg-purple-100 hover:bg-purple-200 font-bold text-purple-900 transition">
+          Keep Saving Here
+        </button>
+        <button onclick="practiceNextTable()" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 hover:opacity-95 font-bold text-white shadow-md transition">
+          Next Table ➡️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION + SEO ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       0. SEO CONFIGURATION, EDUCATIONAL CONTENT HUB & CLEAN URL ROUTER
+       ========================================================================= */
+    const SITE_ORIGIN = 'https://piggymath3d.com';
+    const DEFAULT_OG_IMAGE = `${SITE_ORIGIN}/assets/piggy-bank-multiplication-game.webp`;
+
+    const BLOG_ARTICLES = {
+      'how-to-learn-multiplication-tables-easily': {
+        slug: 'how-to-learn-multiplication-tables-easily',
+        title: 'How to Learn Multiplication Tables Easily: Step-by-Step Guide for Kids',
+        metaDesc: 'Discover practical, stress-free strategies for children to learn multiplication tables easily using visual grouping, patterns, and daily 5-minute piggy bank practice.',
+        readTime: '4 min read',
+        category: 'Beginner Strategy',
+        summary: 'A step-by-step roadmap for helping children master times tables without rote memorization stress.',
+        sections: [
+          {
+            h2: '1. Start with Concrete Visuals Before Memorizing',
+            p: 'Children remember math facts much faster when they can picture what multiplication means. Before asking a child to recite 3 × 4 = 12, let them drop 4 coins worth 3 each into the PiggyMath 3D bank. Seeing 3 + 3 + 3 + 3 build up step by step turns an abstract symbol into a clear visual story.'
+          },
+          {
+            h2: '2. Follow the Smart Learning Order (Not 1 to 12 in Sequence)',
+            p: 'Instead of learning tables strictly in numerical order, start with the easiest anchor tables: 1s, 10s, 5s, and 2s. Once those four are comfortable, move to 4s (double the 2s), 3s, 6s (double the 3s), 9s (finger or tens-minus-one pattern), and finally 7s, 8s, 11s, and 12s.'
+          },
+          {
+            h2: '3. Use the Commutative Property to Cut the Work in Half',
+            p: 'Show your child that 3 × 7 gives the exact same product as 7 × 3 (both equal 21). Every time a student masters one multiplication fact, they automatically know its reversed partner too.'
+          },
+          {
+            h2: '4. Practice in Short 5-Minute Daily Sessions',
+            p: 'Consistent 5-minute daily sessions beat cramming for an hour once a week. Complete one 10-coin table challenge a day and follow it with 5 quick questions in the Multiplication Quiz Zone.'
+          }
+        ]
+      },
+      '10-fun-ways-to-practice-times-tables': {
+        slug: '10-fun-ways-to-practice-times-tables',
+        title: '10 Fun Ways to Practice Times Tables at Home and in Class',
+        metaDesc: 'Explore 10 engaging, screen-smart and hands-on ways to practice times tables with kids, from virtual piggy bank saving games to dice races and kitchen arrays.',
+        readTime: '5 min read',
+        category: 'Games & Activities',
+        summary: 'Turn daily multiplication practice into an exciting game with these 10 classroom-tested ideas.',
+        sections: [
+          {
+            h2: '1. Virtual Piggy Bank Coin Drops',
+            p: 'Pick a target coin value in PiggyMath 3D and race to drop 10 coins while predicting each product aloud before clicking Add Coin.'
+          },
+          {
+            h2: '2. Skip-Counting Stair Climbs',
+            p: 'Assign a number like 4 or 6 to each step on a staircase. As your child climbs up, they call out 4, 8, 12, 16, 20.'
+          },
+          {
+            h2: '3. Muffin Tin & Egg Carton Arrays',
+            p: 'Place 3 dry beans or buttons into 5 cups of a muffin tin to build a physical 3 × 5 = 15 array.'
+          },
+          {
+            h2: '4. Multiplication War Card Game',
+            p: 'Remove face cards from a standard deck. Each player flips two cards and multiplies them; the higher product wins the round.'
+          },
+          {
+            h2: '5. Daily 5-Question Quiz Streaks',
+            p: 'Use the PiggyMath Quiz Zone to see how many consecutive answers your child can solve without needing the repeated-addition hint.'
+          }
+        ]
+      },
+      'how-does-multiplication-work': {
+        slug: 'how-does-multiplication-work',
+        title: 'How Does Multiplication Work? Clear Explanation with Examples',
+        metaDesc: 'Understand how multiplication works in simple terms for kids and parents. Learn about factors, products, equal groups, and arrays with clear examples.',
+        readTime: '4 min read',
+        category: 'Core Concepts',
+        summary: 'Learn the building blocks of multiplication—equal groups, factors, and products—in plain language.',
+        sections: [
+          {
+            h2: 'Equal Groups Make Multiplication Fast',
+            p: 'Multiplication is a shortcut for adding equal groups together. Imagine 5 bowls, each holding 4 strawberries. Instead of counting every berry one by one (4 + 4 + 4 + 4 + 4), we write 5 × 4 = 20.'
+          },
+          {
+            h2: 'Understanding Factors and Products',
+            p: 'In the equation 6 × 3 = 18, the numbers 6 and 3 are called factors (how many groups and the size of each group), and 18 is called the product (the total amount).'
+          },
+          {
+            h2: 'Real-World Situations Where Multiplication Helps',
+            p: 'Whenever you calculate the cost of 4 notebooks at ₹25 each, count wheels on 7 bicycles (7 × 2 = 14), or arrange chairs in 6 rows of 5 (6 × 5 = 30), you are using multiplication.'
+          }
+        ]
+      },
+      'multiplication-as-repeated-addition': {
+        slug: 'multiplication-as-repeated-addition',
+        title: 'Multiplication as Repeated Addition: Visual Guide & Examples',
+        metaDesc: 'Learn how multiplication works as repeated addition. See step-by-step coin examples showing why 3 × 4 equals 3 + 3 + 3 + 3 = 12.',
+        readTime: '4 min read',
+        category: 'Foundations',
+        summary: 'Bridge the gap between addition and multiplication using visual repeated-addition chains.',
+        sections: [
+          {
+            h2: 'Connecting Addition to Multiplication',
+            p: 'Every multiplication fact can be expanded into an addition sentence where the same number is added repeatedly. For example, 5 × 3 means adding 5 three times: 5 + 5 + 5 = 15.'
+          },
+          {
+            h2: 'Why PiggyMath 3D Uses Repeated Addition',
+            p: 'Whenever you drop a coin into our 3D piggy bank, the equation bar displays both the multiplication equation and the full repeated-addition chain underneath so learners see why the total grows by a fixed step every time.'
+          },
+          {
+            h2: 'Practice Repeated Addition Conversions',
+            p: 'Try converting these: 2 + 2 + 2 + 2 = 2 × 4 = 8; 6 + 6 + 6 = 6 × 3 = 18; 10 + 10 + 10 + 10 + 10 = 10 × 5 = 50.'
+          }
+        ]
+      },
+      'easy-tricks-to-remember-multiplication-tables': {
+        slug: 'easy-tricks-to-remember-multiplication-tables',
+        title: 'Easy Tricks to Remember Multiplication Tables (2s, 4s, 5s, 9s & 11s)',
+        metaDesc: 'Learn clever, reliable math patterns and tricks to remember tricky times tables like the 4, 8, 9, 11, and 12 multiplication tables.',
+        readTime: '5 min read',
+        category: 'Memory Patterns',
+        summary: 'Smart number patterns that help children solve tricky multiplication facts in seconds.',
+        sections: [
+          {
+            h2: 'The 9 Times Table Tens-Minus-One Pattern',
+            p: 'To multiply any single digit by 9, multiply by 10 and subtract that digit. For 9 × 7: do 70 − 7 = 63. Notice also that the digits of every multiple of 9 up to 9 × 10 add up to 9 (1+8=9, 2+7=9, 6+3=9).'
+          },
+          {
+            h2: 'Double-Double for the 4s and Double-Double-Double for the 8s',
+            p: 'Multiplying by 4 is simply doubling twice (4 × 6 → double 6 is 12, double 12 is 24). Multiplying by 8 is doubling three times!'
+          },
+          {
+            h2: 'The 11 Times Table Mirror Trick (1 to 9)',
+            p: 'For numbers 1 through 9, multiplying by 11 repeats the digit: 11 × 4 = 44, 11 × 8 = 88. For 11 × 12, split 1 and 2 and place their sum (1+2=3) in the middle to get 132.'
+          }
+        ]
+      },
+      'multiplication-activities-for-primary-school-students': {
+        slug: 'multiplication-activities-for-primary-school-students',
+        title: 'Multiplication Activities for Primary School Students (Grades 1–5)',
+        metaDesc: 'Structured multiplication activities for primary school classrooms and homeschoolers across Grades 1 to 5, aligned with foundational numeracy goals.',
+        readTime: '5 min read',
+        category: 'Teachers & Parents',
+        summary: 'Grade-by-grade multiplication activities designed for primary school students.',
+        sections: [
+          {
+            h2: 'Grades 1–2: Equal Groups & Skip Counting (Tables 1, 2, 5, 10)',
+            p: 'Focus on pairing objects (shoes, bicycle wheels, 5-rupee or 5-cent coins) and using PiggyMath Free Saving Mode to count in jumps of 2, 5, and 10.'
+          },
+          {
+            h2: 'Grade 3: Core Tables Mastery (Tables 3, 4, 6, 7, 8, 9)',
+            p: 'Use Challenge Mode (1 to 10 steps) so students earn stars for completing each core multiplication table and verify their fluency in the Quiz Zone.'
+          },
+          {
+            h2: 'Grades 4–5: Extended Tables & Multi-Digit Readiness (Tables 11 to 100)',
+            p: 'Explore tables 11 through 25 and beyond in our 1 to 100 Tables Explorer to build estimation confidence for long multiplication and division.'
+          }
+        ]
+      }
+    };
+
+    const RESOURCE_HUB_PAGES = {
+      '/learn-multiplication/': {
+        title: 'Learn Multiplication Online – Guides, Strategies & Activities | PiggyMath 3D',
+        desc: 'Explore free step-by-step guides, visual repeated-addition lessons, and parent-teacher tips to help kids learn multiplication with confidence.',
+        h1: 'Learn Multiplication: Guides, Tips & Interactive Lessons',
+        intro: 'Everything children, parents, and teachers need to build lasting multiplication fluency—from beginner equal-group concepts to mastering times tables 1 to 100.'
+      },
+      '/multiplication-games/': {
+        title: 'Free Multiplication Games for Kids Online | PiggyMath 3D',
+        desc: 'Play free interactive multiplication games for kids! Drop 3D gold coins into your virtual piggy bank, unlock badges, and master times tables through play.',
+        h1: 'Free Multiplication Games for Kids',
+        intro: 'Turn times tables practice into a rewarding saving adventure. Collect coins, unlock achievement badges, and keep your daily learning streak alive.'
+      },
+      '/times-tables-practice/': {
+        title: 'Interactive Times Tables Practice Online (1 to 100) | PiggyMath 3D',
+        desc: 'Build speed and accuracy with free interactive times tables practice. Choose any table from 1 to 100, practice step-by-step, and test yourself with instant feedback.',
+        h1: 'Interactive Times Tables Practice',
+        intro: 'Structured, self-paced times tables practice combining visual coin deposits, live step-by-step tables, and adaptive multiple-choice quizzes.'
+      },
+      '/multiplication-using-repeated-addition/': {
+        title: 'Multiplication Using Repeated Addition – Visual Lesson & Tool | PiggyMath 3D',
+        desc: 'Learn multiplication using repeated addition with interactive 3D coins. See why 4 × 3 equals 4 + 4 + 4 = 12 through hands-on visual saving.',
+        h1: 'Learn Multiplication Using Repeated Addition',
+        intro: 'Repeated addition is the bridge between counting and multiplication. See how adding equal coin values builds every times table step by step.'
+      }
+    };
+
+    /* =========================================================================
+       1. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    const STORAGE_KEY = 'piggymath_3d_state_v1';
+
+    const DEFAULT_STATE = {
+      selectedNumber: 2,
+      learningMode: 'free',
+      depositsByTable: {},
+      completedTables: [],
+      totalCoinsAllTime: 0,
+      totalValueAllTime: 0,
+      stars: 0,
+      points: 0,
+      quizHighScore: 0,
+      quizCorrectCount: 0,
+      unlockedBadges: [],
+      history: [],
+      streak: 1,
+      lastVisitDate: new Date().toDateString(),
+      settings: {
+        soundEnabled: true,
+        reducedMotion: false,
+        theme: 'pink'
+      }
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          settings: {
+            ...DEFAULT_STATE.settings,
+            ...(parsed.settings || {})
+          }
+        };
+        const today = new Date().toDateString();
+        if (merged.lastVisitDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          merged.streak = (merged.lastVisitDate === yesterday) ? (merged.streak + 1) : 1;
+          merged.lastVisitDate = today;
+        }
+        return merged;
+      } catch (err) {
+        console.warn('Could not load PiggyMath state from LocalStorage:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn('Could not save PiggyMath state:', err);
+      }
+    }
+
+    /* =========================================================================
+       2. WEB AUDIO API SOUND SYNTHESIZER
+       ========================================================================= */
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playCoinSound(step = 1) {
+      if (!appState.settings.soundEnabled) return;
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const baseFreq = 780 + Math.min(step, 12) * 45;
+
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+
+        osc1.frequency.setValueAtTime(baseFreq, now);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, now + 0.08);
+
+        osc2.frequency.setValueAtTime(baseFreq * 2, now + 0.04);
+        osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2.5, now + 0.18);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now + 0.03);
+        osc1.stop(now + 0.36);
+        osc2.stop(now + 0.36);
+      } catch (e) {}
+    }
+
+    function playCelebrationFanfare() {
+      if (!appState.settings.soundEnabled) return;
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const now = audioCtx.currentTime + idx * 0.1;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.42);
+        });
+      } catch (e) {}
+    }
+
+    function playGentleErrorSound() {
+      if (!appState.settings.soundEnabled) return;
+      try {
+        ensureAudioContext();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.linearRampToValueAtTime(220, now + 0.22);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       3. THREE.JS 3D PIGGY BANK & ANIMATED GOLD COINS ENGINE (WITH 2D FALLBACK)
+       ========================================================================= */
+    let scene, camera, renderer, controls;
+    let piggyGroup, piggyBodyMesh, leftEar, rightEar, curlyTail, leftPupil, rightPupil;
+    let activeCoins = [];
+    let sparkles = [];
+    let piggySquashTime = 0;
+    let clock = null;
+
+    function isWebGLAvailable() {
+      try {
+        const canvas = document.createElement('canvas');
+        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function init3DPiggyBank() {
+      const container = document.getElementById('piggy-canvas-container');
+      const fallbackEl = document.getElementById('webgl-fallback');
+      if (!container) return;
+
+      if (typeof THREE === 'undefined' || !isWebGLAvailable()) {
+        if (fallbackEl) fallbackEl.classList.remove('hidden');
+        return;
+      }
+
+      clock = new THREE.Clock();
+      const width = container.clientWidth || 600;
+      const height = container.clientHeight || 380;
+
+      scene = new THREE.Scene();
+
+      camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+      camera.position.set(0, 1.85, 6.2);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      if (THREE.OrbitControls) {
+        controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.enablePan = false;
+        controls.minDistance = 4.0;
+        controls.maxDistance = 9.0;
+        controls.maxPolarAngle = Math.PI * 0.56;
+        controls.target.set(0, 0.25, 0);
+      }
+
+      const ambientLight = new THREE.HemisphereLight(0xffffff, 0xfbcfe8, 0.85);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+      dirLight.position.set(4, 7, 5);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 20;
+      scene.add(dirLight);
+
+      const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.55);
+      rimLight.position.set(-5, 3, -4);
+      scene.add(rimLight);
+
+      const floorGeo = new THREE.CircleGeometry(3.2, 48);
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: 0xf3e8ff,
+        roughness: 0.9,
+        transparent: true,
+        opacity: 0.55
+      });
+      const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+      floorMesh.rotation.x = -Math.PI / 2;
+      floorMesh.position.y = -1.18;
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+
+      piggyGroup = new THREE.Group();
+      scene.add(piggyGroup);
+
+      const piggyPinkMat = new THREE.MeshPhysicalMaterial({
+        color: 0xff7eb6,
+        roughness: 0.18,
+        metalness: 0.04,
+        clearcoat: 0.85,
+        clearcoatRoughness: 0.12
+      });
+
+      const snoutPinkMat = new THREE.MeshPhysicalMaterial({
+        color: 0xff5ca0,
+        roughness: 0.25,
+        clearcoat: 0.7
+      });
+
+      const darkSlotMat = new THREE.MeshStandardMaterial({
+        color: 0x1e1b4b,
+        roughness: 0.9
+      });
+
+      const bodyGeo = new THREE.SphereGeometry(1.32, 48, 36);
+      bodyGeo.scale(1.06, 0.95, 1.24);
+      piggyBodyMesh = new THREE.Mesh(bodyGeo, piggyPinkMat);
+      piggyBodyMesh.position.set(0, 0.15, 0);
+      piggyBodyMesh.castShadow = true;
+      piggyBodyMesh.receiveShadow = true;
+      piggyGroup.add(piggyBodyMesh);
+
+      const slotRimGeo = new THREE.BoxGeometry(0.24, 0.08, 0.88);
+      const slotRimMat = new THREE.MeshStandardMaterial({
+        color: 0xfde047,
+        metalness: 0.65,
+        roughness: 0.25
+      });
+      const slotRim = new THREE.Mesh(slotRimGeo, slotRimMat);
+      slotRim.position.set(0, 1.38, -0.05);
+      piggyGroup.add(slotRim);
+
+      const slotHoleGeo = new THREE.BoxGeometry(0.11, 0.11, 0.76);
+      const slotHole = new THREE.Mesh(slotHoleGeo, darkSlotMat);
+      slotHole.position.set(0, 1.39, -0.05);
+      piggyGroup.add(slotHole);
+
+      const snoutGeo = new THREE.CylinderGeometry(0.42, 0.48, 0.36, 32);
+      snoutGeo.rotateX(Math.PI / 2);
+      snoutGeo.scale(1.15, 0.9, 1);
+      const snoutMesh = new THREE.Mesh(snoutGeo, snoutPinkMat);
+      snoutMesh.position.set(0, 0.08, 1.62);
+      snoutMesh.castShadow = true;
+      piggyGroup.add(snoutMesh);
+
+      const nostrilGeo = new THREE.SphereGeometry(0.075, 16, 16);
+      nostrilGeo.scale(0.8, 1.25, 0.5);
+      const nostrilMat = new THREE.MeshStandardMaterial({ color: 0x831843, roughness: 0.6 });
+      const leftNostril = new THREE.Mesh(nostrilGeo, nostrilMat);
+      leftNostril.position.set(-0.17, 0.09, 1.80);
+      const rightNostril = new THREE.Mesh(nostrilGeo, nostrilMat);
+      rightNostril.position.set(0.17, 0.09, 1.80);
+      piggyGroup.add(leftNostril, rightNostril);
+
+      const eyeWhiteGeo = new THREE.SphereGeometry(0.21, 24, 24);
+      const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.1 });
+      const pupilGeo = new THREE.SphereGeometry(0.13, 20, 20);
+      const pupilMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.05 });
+      const catchlightGeo = new THREE.SphereGeometry(0.045, 12, 12);
+      const catchlightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+      function createEye(xPos) {
+        const eyeHolder = new THREE.Group();
+        eyeHolder.position.set(xPos, 0.52, 1.32);
+        const white = new THREE.Mesh(eyeWhiteGeo, eyeWhiteMat);
+        eyeHolder.add(white);
+        const pupil = new THREE.Mesh(pupilGeo, pupilMat);
+        pupil.position.set(0, 0.01, 0.12);
+        eyeHolder.add(pupil);
+        const shine = new THREE.Mesh(catchlightGeo, catchlightMat);
+        shine.position.set(0.045, 0.055, 0.22);
+        eyeHolder.add(shine);
+        return { eyeHolder, pupil };
+      }
+
+      const lEye = createEye(-0.48);
+      const rEye = createEye(0.48);
+      leftPupil = lEye.pupil;
+      rightPupil = rEye.pupil;
+      piggyGroup.add(lEye.eyeHolder, rEye.eyeHolder);
+
+      const cheekGeo = new THREE.SphereGeometry(0.18, 16, 16);
+      cheekGeo.scale(1.2, 0.75, 0.4);
+      const cheekMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.5, transparent: true, opacity: 0.55 });
+      const leftCheek = new THREE.Mesh(cheekGeo, cheekMat);
+      leftCheek.position.set(-0.74, 0.18, 1.24);
+      leftCheek.rotation.y = -0.45;
+      const rightCheek = new THREE.Mesh(cheekGeo, cheekMat);
+      rightCheek.position.set(0.74, 0.18, 1.24);
+      rightCheek.rotation.y = 0.45;
+      piggyGroup.add(leftCheek, rightCheek);
+
+      const earGeo = new THREE.ConeGeometry(0.36, 0.65, 24);
+      earGeo.scale(1.0, 1.0, 0.45);
+      leftEar = new THREE.Mesh(earGeo, piggyPinkMat);
+      leftEar.position.set(-0.68, 1.15, 0.68);
+      leftEar.rotation.set(0.45, 0.25, 0.55);
+      leftEar.castShadow = true;
+
+      rightEar = new THREE.Mesh(earGeo, piggyPinkMat);
+      rightEar.position.set(0.68, 1.15, 0.68);
+      rightEar.rotation.set(0.45, -0.25, -0.55);
+      rightEar.castShadow = true;
+      piggyGroup.add(leftEar, rightEar);
+
+      const legGeo = new THREE.CylinderGeometry(0.24, 0.21, 0.55, 20);
+      [
+        [-0.65, -0.92, 0.72],
+        [0.65, -0.92, 0.72],
+        [-0.65, -0.92, -0.68],
+        [0.65, -0.92, -0.68]
+      ].forEach(([lx, ly, lz]) => {
+        const leg = new THREE.Mesh(legGeo, piggyPinkMat);
+        leg.position.set(lx, ly, lz);
+        leg.castShadow = true;
+        piggyGroup.add(leg);
+      });
+
+      const tailPoints = [];
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        const angle = t * Math.PI * 3.2;
+        const radius = 0.14 * (1 - t * 0.35);
+        tailPoints.push(new THREE.Vector3(
+          Math.cos(angle) * radius,
+          0.35 + Math.sin(angle) * radius + t * 0.18,
+          -1.58 - t * 0.38
+        ));
+      }
+      const tailCurve = new THREE.CatmullRomCurve3(tailPoints);
+      const tailGeo = new THREE.TubeGeometry(tailCurve, 28, 0.065, 12, false);
+      curlyTail = new THREE.Mesh(tailGeo, snoutPinkMat);
+      piggyGroup.add(curlyTail);
+
+      piggyGroup.rotation.y = -0.32;
+
+      window.addEventListener('resize', onWindowResize);
+      animate3D();
+    }
+
+    function onWindowResize() {
+      const container = document.getElementById('piggy-canvas-container');
+      if (!container || !renderer || !camera) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+    }
+
+    function resetCameraView() {
+      if (!camera || !controls) return;
+      camera.position.set(0, 1.85, 6.2);
+      controls.target.set(0, 0.25, 0);
+      controls.update();
+      if (piggyGroup) {
+        piggyGroup.rotation.y = -0.32;
+      }
+    }
+
+    function createCoinTexture(numText) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createRadialGradient(128, 128, 15, 128, 128, 125);
+      grad.addColorStop(0, '#fef08a');
+      grad.addColorStop(0.7, '#facc15');
+      grad.addColorStop(1, '#ca8a04');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+
+      ctx.strokeStyle = '#a16207';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(128, 128, 102, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#854d0e';
+      ctx.font = 'bold 92px Fredoka, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const displayStr = String(numText).length > 3 ? '★' : String(numText);
+      ctx.fillText(displayStr, 128, 134);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function spawn3DCoinDrop(coinValue) {
+      if (!scene || !piggyGroup) return;
+
+      const coinTex = createCoinTexture(coinValue);
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.78,
+        roughness: 0.22
+      });
+      const faceMat = new THREE.MeshStandardMaterial({
+        map: coinTex,
+        metalness: 0.65,
+        roughness: 0.25
+      });
+
+      const coinGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.09, 32);
+      coinGeo.rotateZ(Math.PI / 2);
+
+      const coinMesh = new THREE.Mesh(coinGeo, [edgeMat, faceMat, faceMat]);
+      coinMesh.castShadow = true;
+
+      coinMesh.position.set(0, 3.6, -0.05);
+      piggyGroup.add(coinMesh);
+
+      activeCoins.push({
+        mesh: coinMesh,
+        progress: 0,
+        speed: appState.settings.reducedMotion ? 3.5 : 2.1
+      });
+    }
+
+    function spawnSlotSparkles() {
+      if (!piggyGroup || appState.settings.reducedMotion) return;
+      const colors = [0xfde047, 0xf472b6, 0x38bdf8, 0x34d399];
+      const geo = new THREE.OctahedronGeometry(0.08, 0);
+
+      for (let i = 0; i < 14; i++) {
+        const mat = new THREE.MeshBasicMaterial({
+          color: colors[i % colors.length],
+          transparent: true,
+          opacity: 1
+        });
+        const p = new THREE.Mesh(geo, mat);
+        p.position.set(0, 1.45, -0.05);
+        const angle = (i / 14) * Math.PI * 2;
+        const speed = 1.4 + Math.random() * 1.4;
+        piggyGroup.add(p);
+
+        sparkles.push({
+          mesh: p,
+          vx: Math.cos(angle) * speed,
+          vy: 1.8 + Math.random() * 1.5,
+          vz: Math.sin(angle) * speed,
+          life: 1.0
+        });
+      }
+    }
+
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (!clock) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      if (piggyGroup) {
+        if (!appState.settings.reducedMotion) {
+          piggyGroup.position.y = Math.sin(elapsed * 2.2) * 0.05;
+          leftEar.rotation.z = 0.55 + Math.sin(elapsed * 3.1) * 0.06;
+          rightEar.rotation.z = -0.55 - Math.sin(elapsed * 3.1) * 0.06;
+          curlyTail.rotation.z = Math.sin(elapsed * 5) * 0.14;
+        }
+
+        if (piggySquashTime > 0) {
+          piggySquashTime = Math.max(0, piggySquashTime - dt * 3.2);
+          const bounce = Math.sin(piggySquashTime * Math.PI);
+          piggyGroup.scale.set(1 + bounce * 0.12, 1 - bounce * 0.11, 1 + bounce * 0.12);
+        } else {
+          piggyGroup.scale.set(1, 1, 1);
+        }
+      }
+
+      for (let i = activeCoins.length - 1; i >= 0; i--) {
+        const c = activeCoins[i];
+        c.progress += dt * c.speed;
+        const t = Math.min(c.progress, 1);
+
+        const easeIn = t * t;
+        c.mesh.position.y = 3.6 - easeIn * 2.45;
+        if (t < 0.72) {
+          c.mesh.rotation.y += dt * 11;
+        } else {
+          c.mesh.rotation.y = 0;
+        }
+
+        if (t >= 1) {
+          piggyGroup.remove(c.mesh);
+          activeCoins.splice(i, 1);
+          piggySquashTime = 1.0;
+          spawnSlotSparkles();
+        }
+      }
+
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.life -= dt * 1.8;
+        s.vy -= dt * 4.5;
+        s.mesh.position.x += s.vx * dt;
+        s.mesh.position.y += s.vy * dt;
+        s.mesh.position.z += s.vz * dt;
+        s.mesh.rotation.x += dt * 6;
+        s.mesh.rotation.y += dt * 6;
+        s.mesh.material.opacity = Math.max(0, s.life);
+
+        if (s.life <= 0) {
+          piggyGroup.remove(s.mesh);
+          sparkles.splice(i, 1);
+        }
+      }
+
+      if (controls) controls.update();
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+      }
+    }
+
+    /* =========================================================================
+       4. MULTIPLICATION & PIGGY BANK CORE LOGIC
+       ========================================================================= */
+    const ACHIEVEMENTS = [
+      { id: 'first_deposit', title: 'First Deposit', desc: 'Drop your very first gold coin into the piggy bank!', icon: '🪙', check: (s) => s.totalCoinsAllTime >= 1 },
+      { id: 'five_coins', title: '5 Coins Saved', desc: 'Collect 5 coins in total across your saving adventures.', icon: '✨', check: (s) => s.totalCoinsAllTime >= 5 },
+      { id: 'ten_steps', title: '10 Multiplication Steps', desc: 'Practice 10 total multiplication coin deposits.', icon: '🚀', check: (s) => s.totalCoinsAllTime >= 10 },
+      { id: 'table_master', title: 'Table Master', desc: 'Complete any full multiplication table from 1 to 10!', icon: '👑', check: (s) => s.completedTables.length >= 1 },
+      { id: 'math_champion', title: 'Mathematics Champion', desc: 'Master 3 different multiplication tables!', icon: '🏆', check: (s) => s.completedTables.length >= 3 },
+      { id: 'quiz_whiz', title: 'Quiz Whiz', desc: 'Answer 5 multiplication questions correctly in Quiz Zone.', icon: '🎯', check: (s) => s.quizCorrectCount >= 5 }
+    ];
+
+    function getCurrentDepositCount() {
+      return appState.depositsByTable[String(appState.selectedNumber)] || 0;
+    }
+
+    function setSelectedNumber(num) {
+      const parsed = parseInt(num, 10);
+      if (isNaN(parsed) || parsed < 1) return;
+      const clamped = Math.min(parsed, 999);
+      appState.selectedNumber = clamped;
+      const inputEl = document.getElementById('number-input');
+      if (inputEl && parseInt(inputEl.value, 10) !== clamped) {
+        inputEl.value = clamped;
+      }
+      saveState();
+      updateDashboardUI();
+    }
+
+    function setLearningMode(mode) {
+      appState.learningMode = mode;
+      saveState();
+      updateDashboardUI();
+      showToast(mode === 'challenge'
+        ? '🎯 Table Challenge Mode: Reach 10 deposits to master this table!'
+        : '🪙 Free Saving Mode: Keep depositing coins as high as you want!');
+    }
+
+    function handleAddCoin() {
+      const n = appState.selectedNumber;
+      const key = String(n);
+      let currentCount = appState.depositsByTable[key] || 0;
+
+      if (appState.learningMode === 'challenge' && currentCount >= 10) {
+        showToast(`🎉 You already reached ${n} × 10 in Challenge Mode! Reset or switch to Free Mode.`);
+        return;
+      }
+
+      currentCount += 1;
+      appState.depositsByTable[key] = currentCount;
+      appState.totalCoinsAllTime += 1;
+      appState.totalValueAllTime += n;
+      appState.points += 10;
+
+      const product = n * currentCount;
+      addHistoryEntry(`Deposited coin #${currentCount} for ${n} → ${n} × ${currentCount} = ${product}`);
+
+      spawn3DCoinDrop(n);
+      playCoinSound(currentCount);
+
+      let justCompletedTable = false;
+      if (currentCount === 10 && !appState.completedTables.includes(n)) {
+        appState.completedTables.push(n);
+        appState.completedTables.sort((a, b) => a - b);
+        appState.stars += 3;
+        appState.points += 100;
+        justCompletedTable = true;
+        addHistoryEntry(`🏆 Mastered the ${n} Times Table! (+3 Stars)`);
+      } else if (currentCount % 5 === 0) {
+        appState.stars += 1;
+      }
+
+      checkAchievements();
+      saveState();
+      updateDashboardUI();
+
+      if (justCompletedTable) {
+        triggerCelebrationModal(n);
+      }
+    }
+
+    function handleUndoCoin() {
+      const key = String(appState.selectedNumber);
+      const currentCount = appState.depositsByTable[key] || 0;
+      if (currentCount <= 0) return;
+
+      appState.depositsByTable[key] = currentCount - 1;
+      saveState();
+      updateDashboardUI();
+      showToast('↩️ Removed last coin from current table.');
+    }
+
+    function handleResetCurrentTable() {
+      const n = appState.selectedNumber;
+      appState.depositsByTable[String(n)] = 0;
+      saveState();
+      updateDashboardUI();
+      showToast(`🔄 Reset coins for the ${n} times table.`);
+    }
+
+    function checkAchievements() {
+      ACHIEVEMENTS.forEach(badge => {
+        if (!appState.unlockedBadges.includes(badge.id) && badge.check(appState)) {
+          appState.unlockedBadges.push(badge.id);
+          appState.stars += 2;
+          appState.points += 50;
+          addHistoryEntry(`🎖️ Unlocked Badge: ${badge.title}`);
+          showToast(`🎖️ Badge Unlocked: ${badge.title}! (+2 ⭐)`);
+          triggerConfetti();
+        }
+      });
+    }
+
+    function addHistoryEntry(text) {
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      appState.history.unshift({ text, time: timeStr });
+      if (appState.history.length > 25) {
+        appState.history.pop();
+      }
+    }
+
+    function triggerConfetti() {
+      if (appState.settings.reducedMotion || typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function triggerCelebrationModal(tableNum) {
+      playCelebrationFanfare();
+      triggerConfetti();
+      const modal = document.getElementById('celebration-modal');
+      const textEl = document.getElementById('celebration-text');
+      textEl.textContent = `Awesome job! You saved 10 coins and mastered the ${tableNum} times table (${tableNum} × 10 = ${tableNum * 10})!`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCelebrationModal() {
+      const modal = document.getElementById('celebration-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function practiceNextTable() {
+      closeCelebrationModal();
+      setSelectedNumber(appState.selectedNumber + 1);
+    }
+
+    /* =========================================================================
+       5. DYNAMIC SEO METADATA, JSON-LD & CLEAN ROUTER
+       ========================================================================= */
+    function updateSEOMetadata({ title, description, path, breadcrumbs, articleData = null, is404 = false }) {
+      const cleanPath = path.startsWith('/') ? path : `/${path}`;
+      const canonicalUrl = `${SITE_ORIGIN}${cleanPath}`;
+
+      document.title = title;
+
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', description);
+
+      const robotsMeta = document.querySelector('meta[name="robots"]');
+      if (robotsMeta) {
+        robotsMeta.setAttribute('content', is404
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+      }
+
+      const canonicalEl = document.getElementById('canonical-link');
+      if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+      ['hreflang-default', 'hreflang-en', 'hreflang-en-in', 'hreflang-en-us', 'hreflang-en-gb', 'hreflang-en-ca', 'hreflang-en-au'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', canonicalUrl);
+      });
+
+      const ogTitle = document.getElementById('og-title');
+      const ogDesc = document.getElementById('og-description');
+      const ogUrl = document.getElementById('og-url');
+      const twTitle = document.getElementById('twitter-title');
+      const twDesc = document.getElementById('twitter-description');
+
+      if (ogTitle) ogTitle.setAttribute('content', title);
+      if (ogDesc) ogDesc.setAttribute('content', description);
+      if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+      if (twTitle) twTitle.setAttribute('content', title);
+      if (twDesc) twDesc.setAttribute('content', description);
+
+      // Update Breadcrumb UI
+      const bcNav = document.getElementById('breadcrumb-nav');
+      const bcList = document.getElementById('breadcrumb-list');
+      if (bcNav && bcList) {
+        if (!breadcrumbs || breadcrumbs.length <= 1) {
+          bcNav.classList.add('hidden');
+        } else {
+          bcNav.classList.remove('hidden');
+          bcList.innerHTML = breadcrumbs.map((b, idx) => {
+            const isLast = idx === breadcrumbs.length - 1;
+            return isLast
+              ? `<li aria-current="page" class="text-pink-700 font-extrabold">${b.name}</li>`
+              : `<li class="flex items-center gap-1.5"><a href="${b.url}" onclick="handleRouteLink(event, '${b.url}')" class="hover:text-pink-600 underline">${b.name}</a><span aria-hidden="true">/</span></li>`;
+          }).join('');
+        }
+      }
+
+      // Build Dynamic JSON-LD Schema Graph (WebPage + BreadcrumbList + optional Article)
+      const schemaGraph = [
+        {
+          "@type": "WebPage",
+          "@id": `${canonicalUrl}#webpage`,
+          "url": canonicalUrl,
+          "name": title,
+          "description": description,
+          "isPartOf": { "@id": `${SITE_ORIGIN}/#website` },
+          "inLanguage": "en"
+        }
+      ];
+
+      if (breadcrumbs && breadcrumbs.length > 0) {
+        schemaGraph.push({
+          "@type": "BreadcrumbList",
+          "itemListElement": breadcrumbs.map((b, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "name": b.name,
+            "item": `${SITE_ORIGIN}${b.url}`
+          }))
+        });
+      }
+
+      if (articleData) {
+        schemaGraph.push({
+          "@type": "Article",
+          "headline": articleData.title,
+          "description": articleData.metaDesc,
+          "mainEntityOfPage": canonicalUrl,
+          "image": DEFAULT_OG_IMAGE,
+          "datePublished": "2026-01-15",
+          "dateModified": "2026-11-28",
+          "author": {
+            "@type": "Organization",
+            "name": "PiggyMath 3D Educational Team",
+            "url": SITE_ORIGIN
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "PiggyMath 3D",
+            "url": SITE_ORIGIN
+          }
+        });
+      }
+
+      const dynamicSchemaEl = document.getElementById('schema-dynamic');
+      if (dynamicSchemaEl) {
+        dynamicSchemaEl.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": schemaGraph
+        });
+      }
+    }
+
+    function handleRouteLink(event, path) {
+      if (event) event.preventDefault();
+      navigateToPath(path, true);
+    }
+
+    function navigateToPath(rawPath, pushState = true) {
+      let path = rawPath || '/';
+      if (!path.startsWith('/')) path = '/' + path;
+      if (path.length > 1 && !path.endsWith('/')) path += '/';
+
+      if (pushState && window.history && window.location.protocol !== 'file:') {
+        try {
+          window.history.pushState({ path }, '', path);
+        } catch (e) {}
+      }
+
+      window.scrollTo({ top: 0, behavior: appState.settings.reducedMotion ? 'auto' : 'smooth' });
+
+      // Hide all sections first
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+
+      let activeNavKey = 'home';
+
+      // 1. Homepage (/)
+      if (path === '/' || path === '/index.html/') {
+        document.getElementById('page-home').classList.remove('hidden');
+        activeNavKey = 'home';
+        setTimeout(onWindowResize, 50);
+        updateDashboardUI();
+        updateSEOMetadata({
+          title: 'Free Multiplication Tables & Games Online for Kids | PiggyMath 3D',
+          description: 'Learn multiplication tables online for free with PiggyMath 3D! Practice times tables, play interactive multiplication games, take fun quizzes, and learn maths through a virtual piggy bank.',
+          path: '/',
+          breadcrumbs: [{ name: 'Home', url: '/' }]
+        });
+      }
+      // 2. Individual Multiplication Table Pages (/multiplication-table/1/ to /multiplication-table/100/)
+      else if (/^\/multiplication-table\/(\d+)\/$/.test(path)) {
+        const match = path.match(/^\/multiplication-table\/(\d+)\/$/);
+        const tableNum = parseInt(match[1], 10);
+        if (tableNum >= 1 && tableNum <= 100) {
+          document.getElementById('page-single-table').classList.remove('hidden');
+          activeNavKey = 'tables';
+          renderSingleTablePage(tableNum);
+          updateSEOMetadata({
+            title: `Multiplication Table of ${tableNum} – Chart, Repeated Addition & Practice | PiggyMath 3D`,
+            description: `Learn the multiplication table of ${tableNum} from ${tableNum} × 1 to ${tableNum} × 12 with repeated addition, real-world examples, learning tips, and interactive 3D piggy bank practice.`,
+            path: `/multiplication-table/${tableNum}/`,
+            breadcrumbs: [
+              { name: 'Home', url: '/' },
+              { name: 'Tables 1–100', url: '/multiplication-table-chart/' },
+              { name: `Table of ${tableNum}`, url: `/multiplication-table/${tableNum}/` }
+            ]
+          });
+        } else {
+          show404Page(path);
+        }
+      }
+      // 3. Multiplication Table Chart 1 to 100 (/multiplication-table-chart/)
+      else if (path === '/multiplication-table-chart/') {
+        document.getElementById('page-tables').classList.remove('hidden');
+        activeNavKey = 'tables';
+        renderTablesExplorer();
+        updateSEOMetadata({
+          title: 'Multiplication Tables 1 to 100 – Interactive Chart & Study Pages | PiggyMath 3D',
+          description: 'Explore complete multiplication tables 1 to 100 online. Open dedicated study guides for every times table or practice interactively with the PiggyMath 3D virtual piggy bank.',
+          path: '/multiplication-table-chart/',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Multiplication Tables 1 to 100', url: '/multiplication-table-chart/' }
+          ]
+        });
+      }
+      // 4. Quiz Zone (/multiplication-quiz/)
+      else if (path === '/multiplication-quiz/') {
+        document.getElementById('page-quiz').classList.remove('hidden');
+        activeNavKey = 'quiz';
+        if (!currentQuizQuestion) generateNewQuizQuestion();
+        updateSEOMetadata({
+          title: 'Free Multiplication Quiz for Kids – Interactive Times Tables Test | PiggyMath 3D',
+          description: 'Test your times tables speed and accuracy with our free multiplication quiz for kids! Practice beginner (1–5), standard (1–10), and classic (1–12) tables with coin hints.',
+          path: '/multiplication-quiz/',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Multiplication Quiz', url: '/multiplication-quiz/' }
+          ]
+        });
+      }
+      // 5. Educational Hub Core Landing Pages
+      else if (RESOURCE_HUB_PAGES[path]) {
+        const hub = RESOURCE_HUB_PAGES[path];
+        document.getElementById('page-learn').classList.remove('hidden');
+        activeNavKey = 'learn';
+        renderLearnHubPage(path, hub);
+        updateSEOMetadata({
+          title: hub.title,
+          description: hub.desc,
+          path: path,
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: hub.h1, url: path }
+          ]
+        });
+      }
+      // 6. Educational Blog Articles (/learn-multiplication/<slug>/)
+      else if (/^\/learn-multiplication\/([a-z0-9-]+)\/$/.test(path)) {
+        const slug = path.match(/^\/learn-multiplication\/([a-z0-9-]+)\/$/)[1];
+        const article = BLOG_ARTICLES[slug];
+        if (article) {
+          document.getElementById('page-learn').classList.remove('hidden');
+          activeNavKey = 'learn';
+          renderArticlePage(article);
+          updateSEOMetadata({
+            title: `${article.title} | PiggyMath 3D`,
+            description: article.metaDesc,
+            path: path,
+            articleData: article,
+            breadcrumbs: [
+              { name: 'Home', url: '/' },
+              { name: 'Learn Multiplication', url: '/learn-multiplication/' },
+              { name: article.title, url: path }
+            ]
+          });
+        } else {
+          show404Page(path);
+        }
+      }
+      // 7. Progress Page (/progress/)
+      else if (path === '/progress/') {
+        document.getElementById('page-progress').classList.remove('hidden');
+        activeNavKey = 'progress';
+        renderProgressPage();
+        updateSEOMetadata({
+          title: 'My Multiplication Progress, Badges & Stars | PiggyMath 3D',
+          description: 'View your mastered multiplication tables, earned achievement badges, stars, and daily learning streak in PiggyMath 3D.',
+          path: '/progress/',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'My Progress', url: '/progress/' }
+          ]
+        });
+      }
+      // 8. Settings Page (/settings/)
+      else if (path === '/settings/') {
+        document.getElementById('page-settings').classList.remove('hidden');
+        activeNavKey = 'settings';
+        renderSettingsPage();
+        updateSEOMetadata({
+          title: 'Settings & Accessibility Preferences | PiggyMath 3D',
+          description: 'Customize sound effects, reduced motion accessibility, pastel themes, or reset local progress in PiggyMath 3D.',
+          path: '/settings/',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Settings', url: '/settings/' }
+          ]
+        });
+      }
+      // 9. Privacy Policy (/privacy-policy/)
+      else if (path === '/privacy-policy/') {
+        document.getElementById('page-privacy').classList.remove('hidden');
+        activeNavKey = '';
+        updateSEOMetadata({
+          title: 'Child-Friendly Privacy Policy | PiggyMath 3D',
+          description: 'Read PiggyMath 3D’s child-safe privacy policy. Zero personal data collected from kids, no ads, and local device storage only.',
+          path: '/privacy-policy/',
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Privacy Policy', url: '/privacy-policy/' }
+          ]
+        });
+      }
+      // 10. Proper 404 Page
+      else {
+        show404Page(path);
+        activeNavKey = '';
+      }
+
+      // Highlight active navigation link
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-nav') === activeNavKey;
+        if (isMatch) {
+          btn.classList.add('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-indigo-900/75', 'hover:bg-white/80');
+        } else {
+          btn.classList.remove('bg-gradient-to-r', 'from-pink-500', 'to-purple-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-indigo-900/75', 'hover:bg-white/80');
+        }
+      });
+    }
+
+    function show404Page(path) {
+      document.getElementById('page-404').classList.remove('hidden');
+      updateSEOMetadata({
+        title: 'Page Not Found (404) | PiggyMath 3D',
+        description: 'The requested page could not be found on PiggyMath 3D. Return to our free interactive multiplication tables 1 to 100 and 3D piggy bank game.',
+        path: path,
+        is404: true,
+        breadcrumbs: [
+          { name: 'Home', url: '/' },
+          { name: '404 Not Found', url: path }
+        ]
+      });
+    }
+
+    /* =========================================================================
+       5B. RENDER DEDICATED INDIVIDUAL TABLE PAGE (/multiplication-table/N/)
+       ========================================================================= */
+    function renderSingleTablePage(n) {
+      const container = document.getElementById('single-table-content');
+      if (!container) return;
+
+      const prevTable = n > 1 ? n - 1 : null;
+      const nextTable = n < 100 ? n + 1 : null;
+      const doubleTable = n * 2 <= 100 ? n * 2 : null;
+      const halfTable = n % 2 === 0 && n / 2 >= 1 ? n / 2 : null;
+
+      let rowsHtml = '';
+      for (let i = 1; i <= 12; i++) {
+        const prod = n * i;
+        const repAdd = i === 1 ? `${n}` : i <= 6 ? Array(i).fill(n).join(' + ') : `${n} added ${i} times`;
+        rowsHtml += `
+          <tr class="border-b border-purple-100 hover:bg-purple-50/70 transition">
+            <td class="py-2.5 px-4 font-display font-bold text-lg text-indigo-950">${n} × ${i} = <span class="text-pink-600">${prod}</span></td>
+            <td class="py-2.5 px-4 text-xs sm:text-sm font-bold text-indigo-900/75">${repAdd} = ${prod}</td>
+          </tr>
+        `;
+      }
+
+      const tipText = n === 1
+        ? 'Any number multiplied by 1 stays exactly the same (Identity Property of Multiplication).'
+        : n === 2
+        ? 'Every answer in the 2 times table is an even number ending in 0, 2, 4, 6, or 8.'
+        : n === 5
+        ? 'Every product in the 5 times table ends in either 5 or 0!'
+        : n === 9
+        ? 'Multiply the number by 10 and subtract the number once (for example, 9 × 4 = 40 − 4 = 36).'
+        : n === 10
+        ? 'Simply place a 0 at the end of any whole number when multiplying by 10.'
+        : n % 2 === 0
+        ? `Because ${n} is an even number, every single multiple in the ${n} times table is also an even number! You can also double the ${n / 2} times table to check your answers.`
+        : `Notice how the products in the ${n} times table alternate between odd and even numbers (odd × odd = odd, odd × even = even).`;
+
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-purple-100 pb-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 font-bold text-xs">Times Tables 1 to 100</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-indigo-950 mt-2">
+                Multiplication Table of ${n}
+              </h1>
+              <p class="text-indigo-900/75 text-sm sm:text-base mt-1">
+                Complete ${n} times table chart from ${n} × 1 to ${n} × 12 with repeated addition, real-world word problems, and interactive 3D coin practice.
+              </p>
+            </div>
+            <button onclick="setSelectedNumber(${n}); navigateToPath('/', true); showToast('🐷 Loaded ${n} Times Table into your 3D Piggy Bank!');" class="btn-coin px-6 py-4 rounded-2xl font-display font-bold text-lg text-amber-950 flex items-center justify-center gap-2 shrink-0">
+              <span aria-hidden="true">🪙</span> Practice ${n}× in 3D Piggy Bank
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Full Table + Repeated Addition -->
+            <div class="lg:col-span-7 bg-white/80 rounded-2xl border border-purple-100 overflow-hidden shadow-sm">
+              <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-4 py-3 font-display font-bold text-lg">
+                Complete ${n} Times Table (1 to 12)
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-purple-50 text-xs uppercase text-indigo-900/70">
+                      <th class="py-2.5 px-4">Multiplication Equation</th>
+                      <th class="py-2.5 px-4">Repeated Addition</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Real-World Examples, Tips & Related Tables -->
+            <div class="lg:col-span-5 space-y-5">
+              <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 space-y-2">
+                <h2 class="font-display text-xl font-bold text-amber-900">💡 Learning Tip for the ${n} Times Table</h2>
+                <p class="text-sm text-amber-950/85 leading-relaxed">${tipText}</p>
+              </div>
+
+              <div class="bg-white/80 border border-purple-100 rounded-2xl p-5 space-y-3">
+                <h2 class="font-display text-xl font-bold text-indigo-950">🌍 Real-World Word Problems</h2>
+                <ul class="space-y-2.5 text-sm text-indigo-900/85 list-disc pl-5">
+                  <li><strong>Saving Coins:</strong> If you drop <strong>4 gold coins</strong> worth <strong>${n}</strong> each into your piggy bank, how much do you save? <br><span class="text-pink-600 font-bold">Answer: ${n} × 4 = ${n * 4}</span></li>
+                  <li><strong>Classroom Pencils:</strong> A teacher arranges <strong>7 boxes</strong> with <strong>${n} pencils</strong> in each box. How many pencils are there in total? <br><span class="text-pink-600 font-bold">Answer: ${n} × 7 = ${n * 7}</span></li>
+                  <li><strong>Fruit Baskets:</strong> There are <strong>10 baskets</strong> and each basket holds <strong>${n} apples</strong>. Total apples = <span class="text-pink-600 font-bold">${n} × 10 = ${n * 10}</span>.</li>
+                </ul>
+              </div>
+
+              <div class="bg-white/80 border border-purple-100 rounded-2xl p-5 space-y-3">
+                <h2 class="font-display text-xl font-bold text-indigo-950">🔗 Related Multiplication Tables</h2>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                  ${prevTable ? `<a href="/multiplication-table/${prevTable}/" onclick="handleRouteLink(event, '/multiplication-table/${prevTable}/')" class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900">← Table of ${prevTable}</a>` : ''}
+                  ${nextTable ? `<a href="/multiplication-table/${nextTable}/" onclick="handleRouteLink(event, '/multiplication-table/${nextTable}/')" class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900">Table of ${nextTable} →</a>` : ''}
+                  ${halfTable ? `<a href="/multiplication-table/${halfTable}/" onclick="handleRouteLink(event, '/multiplication-table/${halfTable}/')" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900">Half: Table of ${halfTable}</a>` : ''}
+                  ${doubleTable ? `<a href="/multiplication-table/${doubleTable}/" onclick="handleRouteLink(event, '/multiplication-table/${doubleTable}/')" class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900">Double: Table of ${doubleTable}</a>` : ''}
+                  <a href="/multiplication-quiz/" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="px-3 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900">🎯 Take Multiplication Quiz</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       5C. RENDER EDUCATIONAL CONTENT HUB & BLOG ARTICLES
+       ========================================================================= */
+    function renderLearnHubPage(path, hub) {
+      const container = document.getElementById('learn-hub-content');
+      if (!container) return;
+
+      const articleCards = Object.values(BLOG_ARTICLES).map(art => `
+        <article class="bg-white/80 rounded-2xl p-5 border border-purple-100 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-purple-700 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-100">${art.category}</span>
+              <span>${art.readTime}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-indigo-950 mb-2">
+              <a href="/learn-multiplication/${art.slug}/" onclick="handleRouteLink(event, '/learn-multiplication/${art.slug}/')" class="hover:text-pink-600 transition">
+                ${art.title}
+              </a>
+            </h3>
+            <p class="text-sm text-indigo-900/75 leading-relaxed mb-4">${art.summary}</p>
+          </div>
+          <a href="/learn-multiplication/${art.slug}/" onclick="handleRouteLink(event, '/learn-multiplication/${art.slug}/')" class="inline-flex items-center gap-1 text-sm font-extrabold text-pink-600 hover:text-pink-700">
+            Read Full Guide →
+          </a>
+        </article>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-purple-100 pb-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-bold text-xs">📖 PiggyMath Educational Hub</span>
+              <h1 class="font-display text-3xl sm:text-4xl font-bold text-indigo-950 mt-2">${hub.h1}</h1>
+              <p class="text-indigo-900/75 text-sm sm:text-base mt-1 max-w-3xl">${hub.intro}</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <a href="/" onclick="handleRouteLink(event, '/')" class="btn-coin px-5 py-3 rounded-2xl font-display font-bold text-base text-amber-950">
+                🐷 Open 3D Piggy Bank
+              </a>
+              <a href="/multiplication-quiz/" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm flex items-center">
+                🎯 Start Quiz
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Hub Quick Tools -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="/multiplication-table-chart/" onclick="handleRouteLink(event, '/multiplication-table-chart/')" class="p-4 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 transition">
+              <div class="text-2xl mb-1" aria-hidden="true">📊</div>
+              <div class="font-display font-bold text-indigo-950">Tables 1 to 100 Chart</div>
+              <div class="text-xs text-indigo-900/70 mt-0.5">Browse every individual table page</div>
+            </a>
+            <a href="/multiplication-games/" onclick="handleRouteLink(event, '/multiplication-games/')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 transition">
+              <div class="text-2xl mb-1" aria-hidden="true">🎮</div>
+              <div class="font-display font-bold text-indigo-950">Multiplication Games</div>
+              <div class="text-xs text-indigo-900/70 mt-0.5">Save coins &amp; unlock badges</div>
+            </a>
+            <a href="/times-tables-practice/" onclick="handleRouteLink(event, '/times-tables-practice/')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+              <div class="text-2xl mb-1" aria-hidden="true">⚡</div>
+              <div class="font-display font-bold text-indigo-950">Times Tables Practice</div>
+              <div class="text-xs text-indigo-900/70 mt-0.5">Step-by-step interactive drills</div>
+            </a>
+            <a href="/multiplication-using-repeated-addition/" onclick="handleRouteLink(event, '/multiplication-using-repeated-addition/')" class="p-4 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition">
+              <div class="text-2xl mb-1" aria-hidden="true">➕</div>
+              <div class="font-display font-bold text-indigo-950">Repeated Addition</div>
+              <div class="text-xs text-indigo-900/70 mt-0.5">Visual equal-group lessons</div>
+            </a>
+          </div>
+
+          <div>
+            <h2 class="font-display text-2xl font-bold text-indigo-950 mb-4">
+              Educational Articles &amp; Learning Guides
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${articleCards}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArticlePage(article) {
+      const container = document.getElementById('learn-hub-content');
+      if (!container) return;
+
+      const sectionsHtml = article.sections.map(sec => `
+        <section class="space-y-2">
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-indigo-950">${sec.h2}</h2>
+          <p class="text-indigo-900/85 leading-relaxed">${sec.p}</p>
+        </section>
+      `).join('');
+
+      const relatedArticles = Object.values(BLOG_ARTICLES)
+        .filter(a => a.slug !== article.slug)
+        .slice(0, 3)
+        .map(a => `
+          <li>
+            <a href="/learn-multiplication/${a.slug}/" onclick="handleRouteLink(event, '/learn-multiplication/${a.slug}/')" class="text-pink-600 hover:text-pink-700 font-bold underline">
+              ${a.title}
+            </a>
+          </li>
+        `).join('');
+
+      container.innerHTML = `
+        <article class="glass-card rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto space-y-6">
+          <div class="border-b border-purple-100 pb-5">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-purple-700 mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-100">${article.category}</span>
+              <span>• ${article.readTime}</span>
+              <span>• By PiggyMath 3D Educational Team</span>
+            </div>
+            <h1 class="font-display text-2xl sm:text-4xl font-bold text-indigo-950 leading-tight">
+              ${article.title}
+            </h1>
+            <p class="text-indigo-900/75 text-base mt-2">${article.metaDesc}</p>
+          </div>
+
+          <div class="space-y-6">
+            ${sectionsHtml}
+          </div>
+
+          <div class="bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-indigo-950">Put This Lesson Into Practice!</h3>
+              <p class="text-xs sm:text-sm text-indigo-900/75">Try dropping coins in the 3D Piggy Bank or test your score in our free quiz.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="/" onclick="handleRouteLink(event, '/')" class="px-4 py-2.5 rounded-xl bg-pink-600 text-white font-bold text-xs shadow-sm">🐷 3D Piggy Bank</a>
+              <a href="/multiplication-quiz/" onclick="handleRouteLink(event, '/multiplication-quiz/')" class="px-4 py-2.5 rounded-xl bg-white border border-purple-200 text-indigo-950 font-bold text-xs">🎯 Multiplication Quiz</a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-purple-100">
+            <h3 class="font-display text-lg font-bold text-indigo-950 mb-2">More Multiplication Guides</h3>
+            <ul class="space-y-1.5 text-sm list-disc pl-5">${relatedArticles}</ul>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuickNumberButtons() {
+      const container = document.getElementById('quick-num-buttons');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 1; i <= 12; i++) {
+        const isSelected = appState.selectedNumber === i;
+        const isDone = appState.completedTables.includes(i);
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        btn.onclick = () => setSelectedNumber(i);
+        btn.className = `w-8 h-8 rounded-xl font-display font-bold text-sm transition shrink-0 ${
+          isSelected
+            ? 'bg-pink-500 text-white shadow-sm scale-105'
+            : isDone
+            ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200'
+            : 'bg-white/85 text-indigo-900 border border-purple-200 hover:bg-purple-100'
+        }`;
+        container.appendChild(btn);
+      }
+    }
+
+    function updateDashboardUI() {
+      const n = appState.selectedNumber;
+      const count = getCurrentDepositCount();
+      const total = n * count;
+      const level = Math.floor(appState.points / 150) + 1;
+
+      document.getElementById('header-stars').textContent = appState.stars;
+      document.getElementById('header-points').textContent = appState.points;
+      document.getElementById('quick-sound-btn').textContent = appState.settings.soundEnabled ? '🔊' : '🔇';
+
+      document.getElementById('banner-coin-val').textContent = n;
+      document.getElementById('stat-selected-num').textContent = n;
+      document.getElementById('stat-deposit-count').textContent = count;
+      document.getElementById('stat-total-saved').textContent = total;
+      document.getElementById('stat-level').textContent = level;
+      document.getElementById('stat-streak').textContent = appState.streak;
+
+      const freeBtn = document.getElementById('mode-free-btn');
+      const chalBtn = document.getElementById('mode-challenge-btn');
+      if (appState.learningMode === 'free') {
+        freeBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition-all bg-white text-purple-800 shadow-sm';
+        chalBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition-all text-purple-900/70 hover:text-purple-950';
+      } else {
+        chalBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition-all bg-white text-pink-700 shadow-sm';
+        freeBtn.className = 'px-4 py-2 rounded-xl font-bold text-sm transition-all text-purple-900/70 hover:text-purple-950';
+      }
+
+      document.getElementById('equation-display').textContent = `${n} × ${count} = ${total}`;
+      const repEl = document.getElementById('repeated-addition-display');
+      if (count === 0) {
+        repEl.textContent = `Click "Add Coin" to deposit your first ${n}!`;
+      } else if (count <= 8) {
+        const terms = Array(count).fill(n).join(' + ');
+        repEl.textContent = count === 1 ? `1 coin of ${n} = ${total}` : `${terms} = ${total}`;
+      } else {
+        repEl.textContent = `${n} added ${count} times = ${total}`;
+      }
+
+      document.getElementById('piggy-badge-val').textContent = n;
+      document.getElementById('btn-coin-val').textContent = n;
+      document.getElementById('undo-coin-btn').disabled = count === 0;
+
+      const cappedSteps = Math.min(count, 10);
+      const pct = cappedSteps * 10;
+      document.getElementById('progress-label').textContent = `Table Progress (${cappedSteps} / 10 steps)`;
+      document.getElementById('progress-percent').textContent = `${pct}%`;
+      document.getElementById('table-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('panel-table-title').textContent = n;
+      const dedicatedLink = document.getElementById('open-dedicated-table-link');
+      if (dedicatedLink && n <= 100) {
+        dedicatedLink.href = `/multiplication-table/${n}/`;
+        dedicatedLink.textContent = `Open full study guide & word problems for Table of ${n} →`;
+      }
+
+      const masteryPill = document.getElementById('table-mastery-pill');
+      if (appState.completedTables.includes(n) || count >= 10) {
+        masteryPill.textContent = '⭐ Mastered!';
+        masteryPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+      } else {
+        masteryPill.textContent = `${count} / 10 Steps`;
+        masteryPill.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-purple-100 text-purple-700 border border-purple-200';
+      }
+
+      const listEl = document.getElementById('live-table-list');
+      const maxRow = Math.max(10, count);
+      listEl.innerHTML = '';
+
+      for (let step = 1; step <= maxRow; step++) {
+        const isCompleted = step <= count;
+        const isCurrent = step === count;
+        const row = document.createElement('div');
+
+        row.className = `flex items-center justify-between px-4 py-2.5 rounded-2xl border-2 transition-all ${
+          isCurrent
+            ? 'bg-gradient-to-r from-amber-100 to-yellow-100 border-amber-400 shadow-sm scale-[1.01]'
+            : isCompleted
+            ? 'bg-emerald-50/90 border-emerald-300 text-emerald-950'
+            : 'bg-white/55 border-white/80 text-indigo-950/55'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold ${
+              isCompleted ? 'bg-emerald-500 text-white' : 'bg-purple-100 text-purple-600'
+            }">
+              ${isCompleted ? '✓' : step}
+            </span>
+            <span class="font-display text-lg sm:text-xl font-bold">
+              ${n} × ${step} = <span class="${isCompleted ? 'text-pink-600' : ''}">${n * step}</span>
+            </span>
+          </div>
+          <span class="text-xs font-bold">
+            ${isCurrent ? '🪙 Latest!' : isCompleted ? 'Saved' : 'Upcoming'}
+          </span>
+        `;
+        listEl.appendChild(row);
+      }
+
+      renderQuickNumberButtons();
+    }
+
+    /* =========================================================================
+       6. TABLES EXPLORER (1 TO 100 WITH CRAWLABLE LINKS TO INDIVIDUAL PAGES)
+       ========================================================================= */
+    function renderTablesExplorer() {
+      const grid = document.getElementById('tables-explorer-grid');
+      if (!grid) return;
+
+      const searchVal = parseInt(document.getElementById('table-search-input').value, 10);
+      const filterVal = document.getElementById('table-filter-select').value;
+
+      grid.innerHTML = '';
+      for (let t = 1; t <= 100; t++) {
+        if (!isNaN(searchVal) && searchVal >= 1 && searchVal <= 100 && t !== searchVal) {
+          continue;
+        }
+        const deposits = appState.depositsByTable[String(t)] || 0;
+        const isCompleted = appState.completedTables.includes(t) || deposits >= 10;
+
+        if (filterVal === '1-12' && t > 12) continue;
+        if (filterVal === 'completed' && !isCompleted) continue;
+        if (filterVal === 'started' && deposits === 0) continue;
+
+        const card = document.createElement('div');
+        card.className = `glass-card rounded-2xl p-4 flex flex-col justify-between transition hover:-translate-y-1 ${
+          isCompleted ? 'border-emerald-300 bg-emerald-50/75' : ''
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <a href="/multiplication-table/${t}/" onclick="handleRouteLink(event, '/multiplication-table/${t}/')" class="font-display text-2xl font-bold text-indigo-950 hover:text-pink-600">
+                ${t}× Table
+              </a>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                isCompleted
+                  ? 'bg-emerald-500 text-white'
+                  : deposits > 0
+                  ? 'bg-amber-200 text-amber-900'
+                  : 'bg-purple-100 text-purple-700'
+              }">
+                ${isCompleted ? '⭐ Mastered' : `${Math.min(deposits, 10)}/10`}
+              </span>
+            </div>
+            <div class="text-xs font-bold text-indigo-900/70 space-y-0.5 mb-3">
+              <div>${t} × 1 = ${t}</div>
+              <div>${t} × 5 = ${t * 5}</div>
+              <div>${t} × 10 = ${t * 10}</div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <button onclick="setSelectedNumber(${t}); navigateToPath('/', true); showToast('🐷 Loaded the ${t} Times Table into your Piggy Bank!');" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-xs shadow-sm">
+              Practice with Piggy 🪙
+            </button>
+            <a href="/multiplication-table/${t}/" onclick="handleRouteLink(event, '/multiplication-table/${t}/')" class="w-full py-1.5 rounded-xl bg-white/90 hover:bg-white border border-purple-200 text-indigo-950 font-bold text-xs text-center">
+              Study Guide &amp; Tips →
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      }
+
+      if (grid.innerHTML === '') {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 font-bold text-indigo-900/60">No multiplication tables match your current filter.</div>`;
+      }
+    }
+
+    /* =========================================================================
+       7. PROGRESS & ACHIEVEMENTS PAGE
+       ========================================================================= */
+    function renderProgressPage() {
+      document.getElementById('prog-total-coins').textContent = appState.totalCoinsAllTime;
+      document.getElementById('prog-total-value').textContent = appState.totalValueAllTime;
+      document.getElementById('prog-stars').textContent = appState.stars;
+      document.getElementById('prog-completed-tables').textContent = appState.completedTables.length;
+      document.getElementById('prog-streak').textContent = `${appState.streak} Day${appState.streak > 1 ? 's' : ''}`;
+      document.getElementById('prog-points').textContent = appState.points;
+
+      const badgesGrid = document.getElementById('badges-grid');
+      badgesGrid.innerHTML = '';
+      ACHIEVEMENTS.forEach(b => {
+        const unlocked = appState.unlockedBadges.includes(b.id);
+        const div = document.createElement('div');
+        div.className = `rounded-2xl p-4 border-2 flex items-center gap-3.5 transition ${
+          unlocked
+            ? 'bg-gradient-to-r from-amber-50 to-yellow-50 border-amber-300 shadow-sm'
+            : 'bg-white/45 border-gray-200 opacity-60 grayscale'
+        }`;
+        div.innerHTML = `
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0 ${
+            unlocked ? 'bg-amber-200/80' : 'bg-gray-200'
+          }">${b.icon}</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-display font-bold text-base text-indigo-950">${b.title}</h3>
+              ${unlocked ? '<span class="text-[10px] font-extrabold bg-emerald-500 text-white px-2 py-0.5 rounded-full">UNLOCKED</span>' : ''}
+            </div>
+            <p class="text-xs text-indigo-900/75 mt-0.5">${b.desc}</p>
+          </div>
+        `;
+        badgesGrid.appendChild(div);
+      });
+
+      const compList = document.getElementById('completed-tables-list');
+      if (appState.completedTables.length === 0) {
+        compList.innerHTML = `<p class="text-sm text-indigo-900/60 font-medium">No tables completed yet. Deposit 10 coins in any table to master it!</p>`;
+      } else {
+        compList.innerHTML = appState.completedTables
+          .map(t => `<a href="/multiplication-table/${t}/" onclick="handleRouteLink(event, '/multiplication-table/${t}/')" class="px-3.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 font-display font-bold text-sm hover:bg-emerald-200">⭐ ${t} Times Table</a>`)
+          .join('');
+      }
+
+      const histList = document.getElementById('history-log-list');
+      if (appState.history.length === 0) {
+        histList.innerHTML = `<p class="text-sm text-indigo-900/60 font-medium">Start adding coins to build your activity log!</p>`;
+      } else {
+        histList.innerHTML = appState.history
+          .map(item => `
+            <div class="flex items-center justify-between bg-white/70 px-3.5 py-2 rounded-xl text-xs font-bold border border-purple-100">
+              <span class="text-indigo-950">${item.text}</span>
+              <span class="text-indigo-900/50 shrink-0 ml-2">${item.time}</span>
+            </div>
+          `).join('');
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE QUIZ ZONE
+       ========================================================================= */
+    let currentQuizQuestion = null;
+    let quizComboStreak = 0;
+    let quizAnswered = false;
+
+    function generateNewQuizQuestion() {
+      quizAnswered = false;
+      const focus = document.getElementById('quiz-table-select').value;
+      let a = appState.selectedNumber;
+
+      if (focus === '1-5') a = Math.floor(Math.random() * 5) + 1;
+      else if (focus === '1-10') a = Math.floor(Math.random() * 10) + 1;
+      else if (focus === '1-12') a = Math.floor(Math.random() * 12) + 1;
+
+      const b = Math.floor(Math.random() * 10) + 1;
+      const correct = a * b;
+
+      const optionsSet = new Set([correct]);
+      while (optionsSet.size < 4) {
+        const offset = (Math.floor(Math.random() * 5) - 2) * a + (Math.floor(Math.random() * 5) - 2);
+        const candidate = correct + (offset === 0 ? a : offset);
+        if (candidate > 0) optionsSet.add(candidate);
+      }
+
+      const options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+      currentQuizQuestion = { a, b, correct, options };
+
+      document.getElementById('quiz-q-val').textContent = a;
+      document.getElementById('quiz-q-count').textContent = b;
+      document.getElementById('quiz-question-text').textContent = `${a} × ${b} = ?`;
+
+      const hintBox = document.getElementById('quiz-hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = `${b} coins of ${a}: ${Array(b).fill(a).join(' + ')}`;
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.add('hidden');
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = '';
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.textContent = opt;
+        btn.className = 'py-5 px-4 rounded-2xl bg-white hover:bg-purple-50 border-2 border-purple-200 font-display text-3xl font-bold text-indigo-950 shadow-sm transition transform active:scale-95';
+        btn.onclick = () => submitQuizAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('quiz-score-display').textContent = appState.quizHighScore;
+      document.getElementById('quiz-streak-display').textContent = `${quizComboStreak} 🔥`;
+    }
+
+    function toggleQuizHint() {
+      const hintBox = document.getElementById('quiz-hint-box');
+      hintBox.classList.toggle('hidden');
+    }
+
+    function submitQuizAnswer(chosen, btnEl) {
+      if (quizAnswered || !currentQuizQuestion) return;
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (chosen === currentQuizQuestion.correct) {
+        quizAnswered = true;
+        quizComboStreak += 1;
+        const earnedPts = 20 + quizComboStreak * 5;
+        appState.quizHighScore += earnedPts;
+        appState.quizCorrectCount += 1;
+        appState.points += earnedPts;
+        if (quizComboStreak % 3 === 0) appState.stars += 1;
+
+        btnEl.className = 'py-5 px-4 rounded-2xl bg-emerald-500 border-2 border-emerald-600 font-display text-3xl font-bold text-white shadow-md scale-105 transition';
+        fb.className = 'mt-5 p-4 rounded-2xl text-center font-bold text-base bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.innerHTML = `🎉 Spot on! ${currentQuizQuestion.a} × ${currentQuizQuestion.b} = ${currentQuizQuestion.correct} (+${earnedPts} pts)`;
+
+        playCelebrationFanfare();
+        checkAchievements();
+        saveState();
+        updateDashboardUI();
+        document.getElementById('quiz-score-display').textContent = appState.quizHighScore;
+        document.getElementById('quiz-streak-display').textContent = `${quizComboStreak} 🔥`;
+
+        setTimeout(() => {
+          generateNewQuizQuestion();
+        }, 1450);
+      } else {
+        quizComboStreak = 0;
+        btnEl.className = 'py-5 px-4 rounded-2xl bg-rose-100 border-2 border-rose-300 font-display text-3xl font-bold text-rose-700 opacity-75';
+        fb.className = 'mt-5 p-4 rounded-2xl text-center font-bold text-base bg-rose-100 text-rose-900 border border-rose-300';
+        fb.textContent = `Not quite! Try again or tap "Show Coin Hint" above 💡`;
+        playGentleErrorSound();
+        document.getElementById('quiz-streak-display').textContent = `0 🔥`;
+      }
+    }
+
+    /* =========================================================================
+       9. SETTINGS, THEMES, SOUND & RESET MODALS
+       ========================================================================= */
+    function toggleSound() {
+      appState.settings.soundEnabled = !appState.settings.soundEnabled;
+      saveState();
+      updateDashboardUI();
+      renderSettingsPage();
+      if (appState.settings.soundEnabled) playCoinSound(2);
+    }
+
+    function toggleReducedMotion() {
+      appState.settings.reducedMotion = !appState.settings.reducedMotion;
+      applyThemeAndMotion();
+      saveState();
+      renderSettingsPage();
+    }
+
+    function setTheme(themeName) {
+      appState.settings.theme = themeName;
+      applyThemeAndMotion();
+      saveState();
+      renderSettingsPage();
+    }
+
+    function applyThemeAndMotion() {
+      document.body.classList.remove('theme-mint', 'theme-lavender', 'reduced-motion');
+      if (appState.settings.theme === 'mint') document.body.classList.add('theme-mint');
+      if (appState.settings.theme === 'lavender') document.body.classList.add('theme-lavender');
+      if (appState.settings.reducedMotion) document.body.classList.add('reduced-motion');
+    }
+
+    function renderSettingsPage() {
+      const soundBtn = document.getElementById('settings-sound-toggle');
+      if (soundBtn) {
+        soundBtn.textContent = appState.settings.soundEnabled ? 'Enabled ✅' : 'Muted 🔇';
+        soundBtn.className = `px-4 py-2 rounded-xl font-bold text-sm transition ${
+          appState.settings.soundEnabled ? 'bg-emerald-500 text-white' : 'bg-gray-200 text-gray-700'
+        }`;
+      }
+
+      const motionBtn = document.getElementById('settings-motion-toggle');
+      if (motionBtn) {
+        motionBtn.textContent = appState.settings.reducedMotion ? 'On ✅' : 'Off';
+        motionBtn.className = `px-4 py-2 rounded-xl font-bold text-sm transition ${
+          appState.settings.reducedMotion ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-700'
+        }`;
+      }
+
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-theme-btn') === appState.settings.theme;
+        btn.classList.toggle('border-pink-500', isCurrent);
+        btn.classList.toggle('ring-2', isCurrent);
+        btn.classList.toggle('ring-pink-300', isCurrent);
+        btn.classList.toggle('border-white', !isCurrent);
+      });
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAllProgress() {
+      const preservedSettings = { ...appState.settings };
+      appState = structuredClone(DEFAULT_STATE);
+      appState.settings = preservedSettings;
+      saveState();
+      closeResetModal();
+      updateDashboardUI();
+      renderSettingsPage();
+      navigateToPath('/', true);
+      showToast('🧹 All progress has been reset. Ready for a fresh start!');
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'bg-indigo-950/95 text-white px-4 py-3 rounded-2xl shadow-xl font-bold text-xs sm:text-sm border border-purple-400/40 pop-in';
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /* =========================================================================
+       10. INITIALIZATION, BROWSER HISTORY & INPUT EVENT LISTENERS
+       ========================================================================= */
+    window.addEventListener('popstate', () => {
+      navigateToPath(window.location.pathname, false);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeAndMotion();
+
+      const numInput = document.getElementById('number-input');
+      numInput.value = appState.selectedNumber;
+      numInput.addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (!isNaN(val) && val >= 1) {
+          setSelectedNumber(val);
+        }
+      });
+      numInput.addEventListener('blur', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (isNaN(val) || val < 1) {
+          setSelectedNumber(1);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
+        const homeVisible = !document.getElementById('page-home').classList.contains('hidden');
+        if (homeVisible && (e.key === ' ' || e.key === 'Enter')) {
+          e.preventDefault();
+          handleAddCoin();
+        }
+      });
+
+      init3DPiggyBank();
+      const initialPath = window.location.protocol === 'file:' ? '/' : window.location.pathname;
+      navigateToPath(initialPath, false);
+    });
+  </script>
+</body>
+</html>
