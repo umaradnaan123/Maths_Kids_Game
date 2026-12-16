@@ -1,0 +1,11 @@
+# PiggyMath 3D - Authorized Digital Sellers (ads.txt)
+# Domain: https://mathsgame-tawny.vercel.app/
+
+# Google AdSense
+google.com, pub-5852133666151494, DIRECT, f08c47fec0942fa0
+
+# Monetag (paste your exact Monetag ads.txt lines from your Monetag dashboard below)
+# example.com, 000000, DIRECT
+
+# Adsterra (paste your exact Adsterra ads.txt lines from your Adsterra dashboard below)
+# example.com, 000000, DIRECT
