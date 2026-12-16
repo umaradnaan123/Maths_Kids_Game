@@ -19,9 +19,9 @@
       status: "configured"
     },
     adsterra: {
-      enabled: true,
+      enabled: false,
       scriptUrl: "https://asiafilm.org/4/1f611a02f053cf8272f9cb6d0a440db4",
-      status: "configured"
+      status: "disabled_for_adsense_safety"
     }
   };
 
