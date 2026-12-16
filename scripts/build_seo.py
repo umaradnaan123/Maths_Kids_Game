@@ -132,8 +132,8 @@ def generate_word_problems(n: int):
 
 def build_table_page(n: int) -> str:
     url = f"{SITE_ORIGIN}/multiplication-table/{n}/"
-    title = f"Multiplication Table of {n} (1 to 12) – Times Table & Practice | PiggyMath 3D"
-    desc = f"Learn the {n} times table ({n} × 1 to {n} × 12) with repeated addition, step-by-step examples, word problems, and free interactive practice on PiggyMath 3D."
+    title = f"{n} Times Table – Multiplication Table of {n} | PiggyMath"
+    desc = f"Learn the {n} times table ({n} × 1 to {n} × 12) with repeated addition, {n} ka table tricks, word problems, and free 3D practice."
     nw = number_word(n).title()
     tip = table_tip(n)
     problems = generate_word_problems(n)
@@ -162,11 +162,13 @@ def build_table_page(n: int) -> str:
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "WebPage",
+                "@type": "LearningResource",
                 "@id": f"{url}#webpage",
                 "url": url,
                 "name": title,
                 "description": desc,
+                "learningResourceType": "Practice",
+                "isAccessibleForFree": True,
                 "isPartOf": {"@id": f"{SITE_ORIGIN}/#website"},
                 "inLanguage": "en"
             },
@@ -316,6 +318,10 @@ ARTICLES = [
      "Practice real-world multiplication word problems with step-by-step worked solutions for elementary students."),
     ("why-learning-multiplication-tables-is-important", "Why Learning Multiplication Tables Is Important",
      "Understand how fluent multiplication skills unlock division, fractions, percentages, and everyday problem solving."),
+    ("piggy-bank-multiplication-method", "Piggy Bank Multiplication Method: Visual Multiplication for Kids",
+     "Learn how the PiggyMath 3D piggy bank method teaches visual multiplication with coins so children understand equal groups."),
+    ("skip-counting-to-learn-multiplication", "Skip Counting Multiplication: How to Skip Count by 2s, 3s, 4s, and 5s",
+     "Master skip counting by 2s, 3s, 4s, and 5s to build fast multiplication fluency for primary school students."),
 ]
 
 
