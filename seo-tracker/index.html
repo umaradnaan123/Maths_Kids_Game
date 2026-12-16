@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO Backlink & Outreach Tracker | PiggyMath 3D</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 48%, #e0f2fe 100%); min-height: 100vh; color: #1e1b4b; }
+    h1, h2, .font-display { font-family: 'Fredoka', sans-serif; }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-display text-2xl font-bold text-indigo-950">🐷 PiggyMath 3D – SEO Tracker</a>
+    <nav class="flex gap-2 text-sm font-bold">
+      <a href="/" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white">🏠 Home</a>
+      <a href="/free-math-resources/" class="px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white">🎁 Resources</a>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 space-y-10">
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-950">
+      <strong>Note:</strong> This private utility dashboard stores entries locally in your browser (<code>localStorage</code>). Backlinks are logged and verified manually; it does not auto-discover external backlinks.
+    </div>
+
+    <!-- Backlink Tracker -->
+    <section class="bg-white/85 rounded-3xl p-6 sm:p-8 border-2 border-white shadow-lg space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">🔗 Backlink Tracker</h1>
+        <button onclick="exportCSV('backlinks')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">Export Backlinks CSV</button>
+      </div>
+
+      <form id="bl-form" onsubmit="addBacklink(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <input required id="bl-url" type="url" placeholder="Backlink URL (https://...)" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input required id="bl-domain" type="text" placeholder="Referring Domain" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input required id="bl-target" type="text" placeholder="Target Page (e.g. /)" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <select id="bl-type" class="px-3 py-2 rounded-xl border border-purple-200 bg-white">
+          <option value="dofollow">dofollow</option>
+          <option value="nofollow">nofollow</option>
+          <option value="sponsored">sponsored</option>
+          <option value="UGC">UGC</option>
+          <option value="unknown">unknown</option>
+        </select>
+        <select id="bl-status" class="px-3 py-2 rounded-xl border border-purple-200 bg-white">
+          <option value="active">active</option>
+          <option value="pending">pending</option>
+          <option value="broken">broken</option>
+          <option value="removed">removed</option>
+        </select>
+        <input required id="bl-date" type="date" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input id="bl-notes" type="text" placeholder="Notes" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700">+ Add Backlink</button>
+      </form>
+
+      <input id="bl-search" oninput="renderBacklinks()" type="search" placeholder="Search backlinks by domain, URL, or status..." class="w-full sm:w-80 px-3 py-2 rounded-xl border border-purple-200 bg-white text-sm" />
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-purple-200 text-indigo-950">
+              <th class="py-2 pr-3">Domain</th><th class="py-2 pr-3">Backlink URL</th><th class="py-2 pr-3">Target</th>
+              <th class="py-2 pr-3">Type</th><th class="py-2 pr-3">Status</th><th class="py-2 pr-3">Date</th><th class="py-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="bl-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Outreach Tracker -->
+    <section class="bg-white/85 rounded-3xl p-6 sm:p-8 border-2 border-white shadow-lg space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-950">📬 SEO Outreach Tracker</h2>
+        <button onclick="exportCSV('outreach')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700">Export Outreach CSV</button>
+      </div>
+
+      <form id="out-form" onsubmit="addOutreach(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <input required id="out-name" type="text" placeholder="Website Name" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input required id="out-url" type="url" placeholder="Website URL (https://...)" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input id="out-contact" type="text" placeholder="Contact Details" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input required id="out-date" type="date" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <select id="out-status" class="px-3 py-2 rounded-xl border border-purple-200 bg-white">
+          <option value="planned">Planned</option>
+          <option value="sent">Sent</option>
+          <option value="followed-up">Followed Up</option>
+          <option value="accepted">Accepted</option>
+          <option value="declined">Declined</option>
+        </select>
+        <input id="out-response" type="text" placeholder="Response Received" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <input id="out-blstatus" type="text" placeholder="Backlink Status" class="px-3 py-2 rounded-xl border border-purple-200 bg-white" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-pink-600 text-white font-bold hover:bg-pink-700">+ Add Outreach</button>
+      </form>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-purple-200 text-indigo-950">
+              <th class="py-2 pr-3">Website</th><th class="py-2 pr-3">Contact</th><th class="py-2 pr-3">Date</th>
+              <th class="py-2 pr-3">Outreach Status</th><th class="py-2 pr-3">Response</th><th class="py-2 pr-3">Backlink</th><th class="py-2">Action</th>
+            </tr>
+          </thead>
+          <tbody id="out-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const BL_KEY = 'piggymath_backlinks_v1';
+    const OUT_KEY = 'piggymath_outreach_v1';
+    let backlinks = JSON.parse(localStorage.getItem(BL_KEY) || '[]');
+    let outreach = JSON.parse(localStorage.getItem(OUT_KEY) || '[]');
+
+    function addBacklink(e) {
+      e.preventDefault();
+      backlinks.push({
+        url: document.getElementById('bl-url').value.trim(),
+        domain: document.getElementById('bl-domain').value.trim(),
+        target: document.getElementById('bl-target').value.trim(),
+        type: document.getElementById('bl-type').value,
+        status: document.getElementById('bl-status').value,
+        date: document.getElementById('bl-date').value,
+        notes: document.getElementById('bl-notes').value.trim()
+      });
+      localStorage.setItem(BL_KEY, JSON.stringify(backlinks));
+      e.target.reset();
+      renderBacklinks();
+    }
+
+    function addOutreach(e) {
+      e.preventDefault();
+      outreach.push({
+        name: document.getElementById('out-name').value.trim(),
+        url: document.getElementById('out-url').value.trim(),
+        contact: document.getElementById('out-contact').value.trim(),
+        date: document.getElementById('out-date').value,
+        status: document.getElementById('out-status').value,
+        response: document.getElementById('out-response').value.trim(),
+        blstatus: document.getElementById('out-blstatus').value.trim()
+      });
+      localStorage.setItem(OUT_KEY, JSON.stringify(outreach));
+      e.target.reset();
+      renderOutreach();
+    }
+
+    function renderBacklinks() {
+      const q = (document.getElementById('bl-search').value || '').toLowerCase();
+      const rows = backlinks.filter(b => !q || b.domain.toLowerCase().includes(q) || b.url.toLowerCase().includes(q) || b.status.toLowerCase().includes(q));
+      document.getElementById('bl-body').innerHTML = rows.map((b, i) => `
+        <tr class="border-b border-purple-100">
+          <td class="py-2 pr-3 font-bold">${b.domain}</td>
+          <td class="py-2 pr-3 text-purple-700 truncate max-w-[200px]">${b.url}</td>
+          <td class="py-2 pr-3">${b.target}</td>
+          <td class="py-2 pr-3">${b.type}</td>
+          <td class="py-2 pr-3">${b.status}</td>
+          <td class="py-2 pr-3">${b.date}</td>
+          <td class="py-2"><button onclick="backlinks.splice(${i},1);localStorage.setItem(BL_KEY,JSON.stringify(backlinks));renderBacklinks();" class="text-rose-600 font-bold">Delete</button></td>
+        </tr>`).join('') || '<tr><td colspan="7" class="py-3 text-indigo-900/60">No backlinks logged yet.</td></tr>';
+    }
+
+    function renderOutreach() {
+      document.getElementById('out-body').innerHTML = outreach.map((o, i) => `
+        <tr class="border-b border-purple-100">
+          <td class="py-2 pr-3 font-bold">${o.name}</td>
+          <td class="py-2 pr-3">${o.contact}</td>
+          <td class="py-2 pr-3">${o.date}</td>
+          <td class="py-2 pr-3">${o.status}</td>
+          <td class="py-2 pr-3">${o.response}</td>
+          <td class="py-2 pr-3">${o.blstatus}</td>
+          <td class="py-2"><button onclick="outreach.splice(${i},1);localStorage.setItem(OUT_KEY,JSON.stringify(outreach));renderOutreach();" class="text-rose-600 font-bold">Delete</button></td>
+        </tr>`).join('') || '<tr><td colspan="7" class="py-3 text-indigo-900/60">No outreach entries logged yet.</td></tr>';
+    }
+
+    function exportCSV(kind) {
+      const data = kind === 'backlinks' ? backlinks : outreach;
+      if (!data.length) return alert('No entries to export.');
+      const keys = Object.keys(data[0]);
+      const csv = [keys.join(','), ...data.map(r => keys.map(k => '"' + String(r[k] || '').replace(/"/g, '""') + '"').join(','))].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `piggymath-${kind}.csv`;
+      a.click();
+    }
+
+    renderBacklinks();
+    renderOutreach();
+  </script>
+</body>
+</html>

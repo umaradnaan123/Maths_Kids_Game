@@ -434,7 +434,11 @@ def main():
     # 1. OG Image
     write_png_og_image(ROOT / "assets" / "piggymath-3d-og.png")
 
-    urls = [f"{SITE_ORIGIN}/"]
+    urls = [
+        f"{SITE_ORIGIN}/",
+        f"{SITE_ORIGIN}/free-math-resources/",
+        f"{SITE_ORIGIN}/share-and-collaborate/",
+    ]
 
     # 2. 100 Multiplication Table Pages
     for n in range(1, 101):
