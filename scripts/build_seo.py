@@ -453,12 +453,13 @@ def main():
         f"{SITE_ORIGIN}/terms/",
     ]
 
-    # 2. 100 Multiplication Table Pages
+    # 2. 100 Multiplication Table Pages (include 1-30 in sitemap to focus crawl budget)
     for n in range(1, 101):
         out_dir = ROOT / "multiplication-table" / str(n)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(build_table_page(n), encoding="utf-8")
-        urls.append(f"{SITE_ORIGIN}/multiplication-table/{n}/")
+        if n <= 30:
+            urls.append(f"{SITE_ORIGIN}/multiplication-table/{n}/")
 
     # 3. 12 Learning Hub Articles
     for slug, heading, desc in ARTICLES:
