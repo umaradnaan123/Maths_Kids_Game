@@ -442,8 +442,15 @@ def main():
 
     urls = [
         f"{SITE_ORIGIN}/",
+        f"{SITE_ORIGIN}/multiplication-table-chart/",
+        f"{SITE_ORIGIN}/multiplication-game/",
+        f"{SITE_ORIGIN}/addition-game/",
+        f"{SITE_ORIGIN}/times-tables-practice/",
         f"{SITE_ORIGIN}/free-math-resources/",
         f"{SITE_ORIGIN}/share-and-collaborate/",
+        f"{SITE_ORIGIN}/about/",
+        f"{SITE_ORIGIN}/contact/",
+        f"{SITE_ORIGIN}/terms/",
     ]
 
     # 2. 100 Multiplication Table Pages

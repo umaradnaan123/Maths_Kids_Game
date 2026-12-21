@@ -1,0 +1,12 @@
+# PiggyMath 3D
+
+> PiggyMath 3D is a free online educational game that helps children learn multiplication tables 1 to 100 through visual piggy bank coin grouping, interactive quizzes, and step-by-step guides.
+
+## Key Pages
+- [Home & 3D Piggy Bank Game](https://piggymath3d.com/): Interactive multiplication tables 1 to 100, quizzes, and visual coin grouping.
+- [Free Math Learning Resources](https://piggymath3d.com/free-math-resources/): Printable charts, word problems, and classroom resources.
+- [7 Times Table Guide](https://piggymath3d.com/multiplication-table/7/): Complete 7 times table with repeated addition, tips, word problems, and FAQs.
+- [Piggy Bank Multiplication Method](https://piggymath3d.com/learn/piggy-bank-multiplication-method/): How visual grouping with coins teaches multiplication.
+- [About PiggyMath 3D](https://piggymath3d.com/about/): Our mission, creator info, and educational approach.
+- [Contact](https://piggymath3d.com/contact/): How to reach the PiggyMath 3D team.
+- [Terms of Service](https://piggymath3d.com/terms/): Terms of use for PiggyMath 3D.
